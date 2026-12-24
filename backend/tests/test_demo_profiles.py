@@ -6,6 +6,17 @@ from plone import api
 import pytest
 
 
+@pytest.fixture(autouse=True)
+def _as_manager(portal):
+    """Check the example content as a Manager: the template is internal.
+
+    Members, the test user's role, cannot see it, and the example content is
+    what a Manager edits.
+    """
+    with api.env.adopt_roles(["Manager"]):
+        yield
+
+
 TEMPLATE_PATH = "/starfleet-academy-certificate"
 
 
