@@ -13,7 +13,7 @@ myst:
 
 Use this guide when a client outside Plone, such as a script or a form, creates certificates.
 The services are described in [the REST API reference](../reference/rest-api.md).
-<!-- source: backend/src/collective/certificates/services/configure.zcml -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/configure.zcml -->
 
 ## Before you start
 
@@ -32,8 +32,8 @@ It needs a valid blueprint, and the user must be able to modify the template.
 curl -u editor:secret -o preview.png "https://example.org/plone/template/@preview?format=png"
 ```
 
-<!-- source: backend/src/collective/certificates/services/preview/get.py -->
-<!-- source: backend/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/preview/get.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
 
 ## Validate a blueprint before saving it
 
@@ -46,7 +46,7 @@ curl -u editor:secret -H "Content-Type: application/json" \
 The file `blueprint-request.json` holds `{"blueprint": {...}}`.
 The response says whether the blueprint is valid, and lists the problems when it is not.
 Nothing is saved.
-<!-- source: backend/src/collective/certificates/services/validate_blueprint/post.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/validate_blueprint/post.py -->
 
 ## Create a certificate
 
@@ -76,19 +76,19 @@ curl -u editor:secret -H "Content-Type: application/json" \
 ```
 
 A successful request returns `201` and the summary of the new certificate item.
-<!-- source: backend/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
 
 Read the `error` object when the status is `400`.
 It names the problem, and for missing values it lists them in a `missing` field.
 A `401` means the user does not hold the Add Certificate permission in the folder.
-<!-- source: backend/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
 
 ## Render without storing
 
 `@render` returns the file in the response and stores nothing.
 Use it to check how data looks.
 The printed certificate ID is the sample ID, so this output cannot be verified later.
-<!-- source: backend/src/collective/certificates/utils/rendering.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/utils/rendering.py -->
 
 ```shell
 curl -u editor:secret -H "Content-Type: application/json" \

@@ -13,7 +13,7 @@ myst:
 
 The public functions live in `collective.certificates.api`.
 Other add-ons import them from there.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ```python
 from collective.certificates.api import create_certificate
@@ -48,8 +48,8 @@ Behaviour:
 - The function does not commit the transaction.
   Committing is the caller's responsibility.
 
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
-<!-- source: backend/tests/api/test_create_certificate.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/tests/api/test_create_certificate.py -->
 
 Exceptions:
 
@@ -60,7 +60,7 @@ Exceptions:
 - `ContainerNotFound` when the path does not resolve.
 - `AccessControl.Unauthorized` when the caller does not hold the Add Certificate permission in the container.
 
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## `render_certificate`
 
@@ -71,7 +71,7 @@ render_certificate(template, data, format="pdf")
 Returns the file contents of a certificate without storing it.
 Computed fields absent from `data` get sample values.
 The result of this function cannot be verified, because the printed ID is the sample ID.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 Returns `bytes`.
 Raises `ValueError` for an unknown format and `MissingFields` for missing values.
@@ -85,7 +85,7 @@ default_title(data, filename)
 
 `default_filename` returns `<template id>-<normalized full name>.<ext>`, or `<template id>.<ext>` without a full name.
 `default_title` returns `<event name> — <full name>` when both are present, or `filename` otherwise.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## `resolve_container`
 
@@ -97,13 +97,13 @@ Resolves a path, or returns the object it is given.
 The path may be site-relative or start with the site path.
 An empty path or the site path resolves to the site.
 Raises `ContainerNotFound` when nothing exists at the path.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
-<!-- source: backend/tests/api/test_create_certificate.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/tests/api/test_create_certificate.py -->
 
 ## Constants
 
 `CONTENT_TYPES` maps each format to its MIME type: `pdf` to `application/pdf`, and `png` to `image/png`.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Example from another add-on
 
@@ -128,7 +128,7 @@ certificate = create_certificate(
 
 The `certificates` folder must exist, and the caller must hold the Add Certificate permission in it.
 Commit the transaction afterwards.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Related
 

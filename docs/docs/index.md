@@ -14,7 +14,8 @@ Generate and store participation certificates for events.
 Attendance Certificates for Plone lets you design a {term}`certificate template` over a background image, and then create a {term}`certificate` for each attendee.
 Each certificate is stored in Plone with its file and its values, and carries a QR code that leads to its verification.
 
-You design a template in a full-screen designer in Volto, by placing {term}`elements <element>` over the background.
+You design a template in a full-screen designer, by placing {term}`elements <element>` over the background.
+The add-on has two frontends, with the same data and the same designer: Volto and Aurora. Choose the one your site uses.
 Elements draw text with placeholders such as `{{ full_name }}`, images, and QR codes.
 You can create certificates from the REST API, or from Python code in your own add-on.
 
@@ -22,6 +23,20 @@ The documentation is structured following the [Diátaxis](https://diataxis.fr/) 
 
 ````{grid} 1 1 2 2
 :gutter: 3
+
+```{grid-item-card} 🖥️ Volto or Aurora
+:link: how-to-guides/install
+:link-type: doc
+
+Choose the frontend of your site, and install the add-on with it.
+```
+
+```{grid-item-card} 🧩 Components
+:link: reference/components
+:link-type: doc
+
+Each component in Volto and in Aurora, side by side, with its screenshots.
+```
 
 ```{grid-item-card} 🎓 Tutorials
 :link: tutorials/index

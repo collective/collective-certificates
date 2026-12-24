@@ -1,0 +1,60 @@
+{
+  "name": "@plone-collective/certificates",
+  "version": "1.0.0-alpha.1",
+  "description": "Shared core of the certificate designer: blueprint model, validation, SVG and template rendering for Volto and Aurora.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./blueprint/*": {
+      "types": "./dist/blueprint/*.d.ts",
+      "default": "./dist/blueprint/*.js"
+    },
+    "./testing/fixtures": {
+      "types": "./dist/testing/fixtures.d.ts",
+      "default": "./dist/testing/fixtures.js"
+    },
+    "./__fixtures__/*": "./__fixtures__/*",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "keywords": [
+    "plone",
+    "certificates",
+    "blueprint"
+  ],
+  "author": "Érico Andrei",
+  "homepage": "https://github.com/collective/collective-certificates#readme",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:collective/collective-certificates"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "__fixtures__",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "jsdom": "^26.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
+  },
+  "type": "module"
+}

@@ -1,0 +1,27 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="demo"
+    >
+
+  <!-- The example content for the Volto frontend -->
+  <genericsetup:registerProfile
+      name="volto"
+      title="Attendance Certificates for Plone: Example content for Volto"
+      description="Create example content to showcase the Volto frontend of collective.certificates."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/volto"
+      post_handler=".setuphandlers.create_example_content"
+      />
+
+  <!-- The example content for the Aurora frontend -->
+  <genericsetup:registerProfile
+      name="aurora"
+      title="Attendance Certificates for Plone: Example content for Aurora"
+      description="Create example content to showcase the Aurora frontend of collective.certificates."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/aurora"
+      post_handler=".setuphandlers.create_example_content"
+      />
+
+</configure>

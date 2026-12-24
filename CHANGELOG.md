@@ -9,7 +9,7 @@
 <!-- towncrier release notes start -->
 ## 1.0.0a1 (2026-11-19)
 
-### Backend
+### collective.certificates
 
 
 #### Feature
@@ -35,7 +35,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-certificates
 
 
 #### Feature

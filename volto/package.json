@@ -1,0 +1,49 @@
+{
+  "name": "@plone-collective/volto-certificates-dev",
+  "version": "1.0.0-alpha.1",
+  "description": "Generate and store participation certificates for events.",
+  "author": "Érico Andrei",
+  "homepage": "https://github.com/collective/collective-certificates",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "start": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto start",
+    "start:prod": "pnpm --filter @plone/volto start:prod",
+    "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
+    "build:deps": "pnpm --filter @plone/registry --filter @plone/components --filter @plone-collective/certificates build",
+    "typecheck": "pnpm --filter @plone-collective/volto-certificates typecheck",
+    "i18n": "pnpm --filter @plone-collective/volto-certificates i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
+    "test": "pnpm --filter @plone-collective/volto-certificates exec vitest --passWithNoTests",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/{volto-certificates,certificates}/src/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/{volto-certificates,certificates}/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --config .prettierrc --check '../packages/*/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --config .prettierrc --write '../packages/*/src/**/*.{js,jsx,ts,tsx}' ",
+    "stylelint": "stylelint '../packages/*/src/**/*.{css,scss,less}' --allow-empty-input",
+    "stylelint:fix": "stylelint '../packages/*/src/**/*.{css,scss,less}' --fix --allow-empty-input",
+    "dry-release": "pnpm --filter @plone-collective/volto-certificates dry-release",
+    "release": "pnpm --filter @plone-collective/volto-certificates release",
+    "release-major-alpha": "pnpm --filter @plone-collective/volto-certificates release-major-alpha",
+    "release-alpha": "pnpm --filter @plone-collective/volto-certificates release-alpha",
+    "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
+    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
+  },
+  "dependencies": {
+    "@plone-collective/volto-certificates": "workspace:*",
+    "@plone/registry": "workspace:*",
+    "@plone/volto": "workspace:*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "mrs-developer": "^2.2.0"
+  },
+  "packageManager": "pnpm@10.20.0"
+}

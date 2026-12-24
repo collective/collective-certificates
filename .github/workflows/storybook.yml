@@ -1,62 +1,84 @@
 name: Storybook
-
-# The steps of plone/meta's frontend-storybook.yml, with an upload of the
-# build instead of a push to the gh-pages branch: pages.yml publishes it under
-# storybook/ on the documentation site.
-
+# The repository's Storybook: the Aurora app's, with the Volto app's composed
+# in `volto/`. Builds both, tests every story of both, and, with
+# `artifacts-store`, uploads the build for the published site
+# (docs-publish.yml).
 on:
   workflow_call:
     inputs:
       node-version:
+        type: string
         required: true
+      artifacts-store:
+        default: false
+        type: boolean
+      artifacts-name-prefix:
         type: string
-      working-directory:
         required: false
-        type: string
-        default: frontend
+        default: 'storybook-artifacts'
     outputs:
-      artifact-name:
-        description: "Name of the uploaded Storybook artifact"
-        value: ${{ jobs.storybook.outputs.artifact-name }}
+      artifacts-name:
+        description: "Name of the uploaded Storybook artifact (only meaningful when artifacts-store: true)"
+        value: ${{ jobs.storybook.outputs.artifacts-name }}
 
 jobs:
-
   storybook:
-    name: "Storybook: Build"
+    name: Storybook
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ${{ inputs.working-directory }}
     outputs:
-      artifact-name: storybook
+      artifacts-name: ${{ steps.artifact-name.outputs.name }}
+
     steps:
       - name: Main checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
+      # The repository's Makefile reads its settings with repoplone.
       - name: Setup uv
         uses: plone/meta/.github/actions/setup_uv@2.x
-        with:
-          working-directory: ${{ inputs.working-directory }}
 
-      - name: Setup codebase
+      # Each app is a pnpm workspace of its own, with its own pnpm version.
+      - name: Setup the Volto app
         uses: plone/meta/.github/actions/setup_frontend@2.x
         with:
           node-version: ${{ inputs.node-version }}
-          working-directory: ${{ inputs.working-directory }}
+          working-directory: volto
 
-      - name: Generate Storybook
+      - name: Setup the Aurora app
+        uses: plone/meta/.github/actions/setup_frontend@2.x
+        with:
+          node-version: ${{ inputs.node-version }}
+          working-directory: aurora
+
+      - name: Build the Storybooks
+        run: make storybook-build
+
+      - name: Install the browser of the story tests
+        working-directory: aurora
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test the stories
+        run: make storybook-test
+
+      - name: Compute artifact name
+        id: artifact-name
         shell: bash
+        env:
+          PREFIX: ${{ inputs.artifacts-name-prefix }}
+          REF_NAME: ${{ github.ref_name }}
+        # Artifact names cannot contain "/", which branch names such as
+        # dependabot/github_actions/... do, so replace it with "-".
         run: |
-          make storybook-build
+          echo "name=${PREFIX}-${REF_NAME//\//-}" >> "$GITHUB_OUTPUT"
 
-      - name: Upload Storybook
+      - name: Archive storybook artifacts
+        if: ${{ inputs.artifacts-store }}
         uses: actions/upload-artifact@v7
         with:
-          name: storybook
-          path: ${{ inputs.working-directory }}/.storybook-build
-          # .storybook-build is a dot directory, which upload-artifact skips
-          # unless hidden files are included.
+          name: ${{ steps.artifact-name.outputs.name }}
+          path: .storybook-build
+          # `.storybook-build` is a hidden folder: without this, nothing is
+          # uploaded.
           include-hidden-files: true
           if-no-files-found: error

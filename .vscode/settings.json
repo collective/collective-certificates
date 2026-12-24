@@ -1,5 +1,8 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
+  "eslint.workingDirectories": [
+    "./volto",
+    "./aurora"
+  ],
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,
@@ -14,15 +17,17 @@
   },
   "ruff.organizeImports": true,
   "python-envs.workspaceSearchPaths": [
-    "backend/.venv"
+    ".venv"
   ],
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestArgs": [
+    "packages/collective-certificates/tests",
     "backend/tests"
   ],
   "python.testing.unittestEnabled": false,
   "python.testing.pytestEnabled": true,
   "[markdown]": {
     "editor.formatOnSave": false
-  }
+  },
+  "ruff.configuration": "packages/collective-certificates/pyproject.toml"
 }

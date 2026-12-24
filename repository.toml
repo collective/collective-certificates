@@ -1,34 +1,96 @@
+spec_version = "2"
+
 [repository]
 name = "collective-certificates"
 changelog = "CHANGELOG.md"
 version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/collective/collective-certificates"
-compose = ["docker-compose.yml"]
+description = "Generate and store participation certificates for events, in Volto and Aurora sites."
+documentation_url = "https://collective.github.io/collective-certificates/"
+keywords = ["plone", "volto", "volto-addon", "aurora", "aurora-addon", "certificates"]
 
 [repository.towncrier]
+# The heading of the repository itself in CHANGELOG.md
 section = "Project"
 settings = "towncrier.toml"
 
-[backend.package]
-name = "collective.certificates"
+# The apps that develop the packages and build the images
+[[app]]
+name = "backend"
+type = "python-plone"
 path = "backend"
+changelog_package = "collective.certificates"
+
+[[app]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plone-collective/volto-certificates"
+
+[[app]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plone-collective/aurora-certificates"
+
+# The packages, each in packages/, and the apps that install them
+[[package]]
+type = "python-plone"
+name = "collective.certificates"
+path = "packages/collective-certificates"
 code_path = "src/collective/certificates"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
-base_package = "Products.CMFPlone"
-publish = true
+changelog = "packages/collective-certificates/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "collective.certificates"
+towncrier.settings = "packages/collective-certificates/towncrier.toml"
+apps = ["backend"]
 
-[frontend.package]
-name = "@plone-collective/volto-certificates"
-path = "frontend/packages/volto-certificates"
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node"
+name = "@plone-collective/certificates"
+path = "packages/certificates"
 code_path = "src"
-changelog = "frontend/packages/volto-certificates/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-certificates/towncrier.toml"
-base_package = "@plone/volto"
-publish = true
+changelog = "packages/certificates/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/certificates"
+towncrier.settings = "packages/certificates/towncrier.toml"
+apps = ["volto", "aurora"]
 
-[cookieplone]
-template = "monorepo_addon"
-template_version = "5443a7e62d92961adac49d7a705a18526b7e3037"
-generated_date = "2026-10-29 16:29:50"
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@plone-collective/volto-certificates"
+path = "packages/volto-certificates"
+code_path = "src"
+changelog = "packages/volto-certificates/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/volto-certificates"
+towncrier.settings = "packages/volto-certificates/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@plone-collective/aurora-certificates"
+path = "packages/aurora-certificates"
+code_path = "."
+changelog = "packages/aurora-certificates/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/aurora-certificates"
+towncrier.settings = "packages/aurora-certificates/towncrier.toml"
+apps = ["aurora"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"

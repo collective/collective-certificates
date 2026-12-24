@@ -13,12 +13,12 @@ myst:
 
 The add-on adds services to `plone.restapi`.
 The examples below follow the functional tests, which assert the status codes, headers and bodies shown.
-<!-- source: backend/tests/services/test_services.py -->
-<!-- source: backend/tests/services/test_verification.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/tests/services/test_verification.py -->
 
 Services on a template are called on the template's URL, such as `https://example.org/plone/template/@render`.
 Errors use the `plone.restapi` format, `{"error": {"type": ..., "message": ...}}`.
-<!-- source: backend/src/collective/certificates/services/base.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/base.py -->
 
 ## Summary
 
@@ -32,19 +32,19 @@ Errors use the `plone.restapi` format, `{"error": {"type": ..., "message": ...}}
 | `@create-certificates` | POST | Modify portal content, and Add Certificate in each container | 401 | 201, the new items |
 | `@certificate-verification/<uid>` | GET | View (site root) | 200 for a known UID | 200, the certificate summary |
 
-<!-- source: backend/src/collective/certificates/services/configure.zcml -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/configure.zcml -->
 
 `@create-certificate` also needs the **collective.certificates: Add Certificate** permission in the target folder.
 An editor who may edit the template but does not hold that permission there gets 401.
 See [install](../how-to-guides/install.md) for granting it.
-<!-- source: backend/tests/services/test_services.py -->
-<!-- source: backend/src/collective/certificates/permissions.zcml -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/permissions.zcml -->
 
 The verification service is public.
 Anyone holding the UID gets the summary, whatever the workflow state of the certificate.
 The verification page of the frontend, `/verify/<uid>`, reads this service.
-<!-- source: backend/src/collective/certificates/services/configure.zcml -->
-<!-- source: backend/src/collective/certificates/utils/verification.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/configure.zcml -->
+<!-- source: packages/collective-certificates/src/collective/certificates/utils/verification.py -->
 
 ## GET `@preview`
 
@@ -71,15 +71,15 @@ Other responses:
 - `400` with `Invalid blueprint` and an `errors` list when the blueprint does not validate.
 - `400` when the sample data cannot be rendered, such as a date that is not ISO.
 
-<!-- source: backend/tests/services/test_services.py -->
-<!-- source: backend/src/collective/certificates/services/preview/get.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/preview/get.py -->
 
 ## POST `@render`
 
 Renders a certificate without storing it.
 Computed fields that the request does not provide get sample values, so the file prints the sample certificate ID and the sample verification URL.
 Do not use this output as a certificate that can be verified.
-<!-- source: backend/src/collective/certificates/utils/rendering.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/utils/rendering.py -->
 
 Request body:
 
@@ -121,16 +121,16 @@ Other responses:
 - `400` for an unknown `format`, an invalid blueprint, or a date that does not parse.
 - `401` for anonymous requests.
 
-<!-- source: backend/tests/services/test_services.py -->
-<!-- source: backend/src/collective/certificates/services/render/post.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/render/post.py -->
 
 ## POST `@validate-blueprint`
 
 Checks a blueprint against the template: the schema, the fonts, the field tokens, the filters and the image fields.
 Nothing is saved.
 This is what the designer's Apply button calls.
-<!-- source: backend/src/collective/certificates/services/validate_blueprint/post.py -->
-<!-- source: frontend/packages/volto-certificates/src/actions/certificates.ts -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/validate_blueprint/post.py -->
+<!-- source: packages/volto-certificates/src/actions/certificates.ts -->
 
 Request body:
 
@@ -160,13 +160,13 @@ An invalid blueprint is still `200`, with `"valid": false` and one entry per pro
 ```
 
 A body without `blueprint` gets `400`.
-<!-- source: backend/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
 
 ## POST `@create-certificate`
 
 Creates a `Certificate` item in a folder and stores the rendered file.
 It is the REST counterpart of [`create_certificate()`](python-api.md).
-<!-- source: backend/src/collective/certificates/services/create_certificate/post.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/create_certificate/post.py -->
 
 Request body:
 
@@ -189,11 +189,11 @@ Request body:
 `path` is required and resolves like the Python API does.
 `format` is `pdf` (default) or `png`.
 `filename` is optional.
-<!-- source: backend/src/collective/certificates/services/create_certificate/post.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/create_certificate/post.py -->
 
 Response, `201`: the summary of the new item, with `@type` set to `Certificate`, its `@id` and its `title`, for example `Star Trek: Picard — Patrick Stewart`.
 The `@id` ends with `/certificates/template-patrick-stewart` for the request above.
-<!-- source: backend/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
 
 Errors, all `400` unless noted:
 
@@ -204,12 +204,12 @@ Errors, all `400` unless noted:
 - A `missing` list when values are absent.
 - `401` when the caller lacks the Add Certificate permission in the folder.
 
-<!-- source: backend/tests/services/test_services.py -->
+<!-- source: packages/collective-certificates/tests/services/test_services.py -->
 
 ## GET `@certificates-csv`
 
 Returns a CSV file to fill in with one certificate per row.
-<!-- source: backend/src/collective/certificates/services/certificates_csv/get.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/certificates_csv/get.py -->
 
 Response, `200`:
 
@@ -222,13 +222,13 @@ Response, `200`:
 
 The columns are `parent_container`, the site-relative path of the folder, and every certificate field except the computed ones.
 The example row holds the template's sample data and the template's folder.
-<!-- source: backend/src/collective/certificates/api/batch.py -->
-<!-- source: backend/tests/services/test_batch.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/batch.py -->
+<!-- source: packages/collective-certificates/tests/services/test_batch.py -->
 
 ## POST `@create-certificates`
 
 Creates one `Certificate` per row of a CSV file, or none.
-<!-- source: backend/src/collective/certificates/services/create_certificates/post.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/create_certificates/post.py -->
 
 Request body:
 
@@ -241,7 +241,7 @@ Request body:
 
 `csv` is required: the file's text, comma or semicolon separated, with a header row.
 `format` is `pdf` (default) or `png`.
-<!-- source: backend/src/collective/certificates/api/batch.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/batch.py -->
 
 Response, `201`:
 
@@ -256,7 +256,7 @@ Response, `201`:
 
 Every row is checked before anything is created.
 When any row is invalid, the response is `400` with the message `Invalid CSV` and every issue, and no certificate is created:
-<!-- source: backend/tests/services/test_batch.py -->
+<!-- source: packages/collective-certificates/tests/services/test_batch.py -->
 
 ```json
 {
@@ -274,7 +274,7 @@ When any row is invalid, the response is `400` with the message `Invalid CSV` an
 `column` names the column, or is `null`.
 The messages are translated.
 Issues include unknown or repeated columns, a missing `parent_container` column or value, a folder that does not exist or where the caller cannot add certificates, missing values and dates that cannot be rendered.
-<!-- source: backend/src/collective/certificates/api/batch.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/batch.py -->
 
 Other errors, all `400`:
 
@@ -282,14 +282,14 @@ Other errors, all `400`:
 - `Unknown format: gif`.
 - `Invalid blueprint`, with the blueprint's issues, when the template's design is not valid.
 
-<!-- source: backend/tests/services/test_batch.py -->
+<!-- source: packages/collective-certificates/tests/services/test_batch.py -->
 
 ## GET `@certificate-verification/<uid>`
 
 Public.
 Returns what a certificate says about itself.
 The verification page reads this service.
-<!-- source: backend/src/collective/certificates/services/certificate_verification/get.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/services/certificate_verification/get.py -->
 
 ```text
 GET /plone/@certificate-verification/257e08fdcd07ff6fa3d1bc14f6aec321
@@ -324,7 +324,7 @@ The `issued` value is the creation date of the item, in ISO 8601 format.
 The `data` object holds the field values the certificate was rendered with, keyed by token.
 The `fields` list holds the same values, one entry per field, with the token, the title translated into the request's language, the kind (`text` or `date`), and the value.
 `template` is `null` when the template no longer exists.
-<!-- source: backend/src/collective/certificates/utils/verification.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/utils/verification.py -->
 
 The example above is illustrative: the keys and their types are from the code, and the values are placeholders.
 
@@ -333,8 +333,8 @@ Responses:
 - `404` for a malformed UID, an unknown UID, a UID of another type, or an extra path segment.
 - `404` when no UID is given.
 
-<!-- source: backend/tests/services/test_verification.py -->
-<!-- source: backend/tests/verification/test_verification.py -->
+<!-- source: packages/collective-certificates/tests/services/test_verification.py -->
+<!-- source: packages/collective-certificates/tests/verification/test_verification.py -->
 
 ## GET `@@certificate-file/<uid>`
 
@@ -353,8 +353,8 @@ Content-Disposition: inline; filename="template-patrick-stewart.pdf"
 ```
 
 Unknown UIDs and extra path segments get `404`.
-<!-- source: backend/src/collective/certificates/browser/file.py -->
-<!-- source: backend/tests/services/test_verification.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/browser/file.py -->
+<!-- source: packages/collective-certificates/tests/services/test_verification.py -->
 
 ## Related
 

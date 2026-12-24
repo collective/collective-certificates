@@ -8,18 +8,34 @@ Generate and store participation certificates for events.
 
 The documentation is at https://collective.github.io/collective-certificates/.
 
+## Frontends 🖥️
+
+The add-on has two frontends, with the same data and the same designer:
+
+| Frontend | Package | Built with |
+| --- | --- | --- |
+| Volto | [`@plone-collective/volto-certificates`](https://www.npmjs.com/package/@plone-collective/volto-certificates) | Volto 19, Semantic UI |
+| Aurora | [`@plone-collective/aurora-certificates`](https://www.npmjs.com/package/@plone-collective/aurora-certificates) | Plone Aurora, Quanta |
+
+Both need the shared package [`@plone-collective/certificates`](https://www.npmjs.com/package/@plone-collective/certificates), which they install with them.
+The backend is [`collective.certificates`](https://pypi.org/project/collective.certificates/), for Plone 6.2.
+
+![The designer in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/designer.png)
+
+![The designer in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/designer.png)
+
 ## Features ✨
 
 - **Certificate templates**: a background image sets the page size, and a design places text, image and QR code elements on the page.
   Dates are written in a format chosen from a list, such as `31/12/2026` or `December 31, 2026`.
   The images, such as a signature or a logo, are Image items inside the template.
-- **Designer**: a full-screen Volto editor in the template's edit form, with drag and resize, snapping guides, undo and redo, keyboard shortcuts and sample data.
+- **Designer**: a full-screen editor in the template's edit form, with drag and resize, snapping guides, undo and redo, keyboard shortcuts and sample data.
+  Elements can be reordered by drag and drop, in both frontends.
 - **Validation**: a blueprint is checked on the server (`@validate-blueprint`) against the same rules the designer applies.
 - **Rendering**: certificates are produced as PDF or PNG, from SVG rasterized with resvg.
 - **Stored certificates**: each issued certificate keeps its file, the values it was rendered with and its template's UID.
   It prints its own UID and its verification address, the site's `/verify/<uid>`.
-- **Public verification**: anyone holding a certificate opens `/verify/<uid>`, a Volto page that shows whether it is valid, what it certifies and a download link.
-  Behind it, `@certificate-verification/<uid>` describes the certificate and `@@certificate-file/<uid>` downloads it.
+- **Public verification**: anyone holding a certificate opens `/verify/<uid>`, which shows whether it is valid, what it certifies and a download link.
 - **Permissions**: adding templates and certificates needs dedicated permissions, which no role has until the site grants them.
 - **Fields**: full name, event name, event start and end dates, responsible person and total hours, plus the computed certificate UID and verification URL.
 - **Fonts**: Inter, EB Garamond and Caveat ship with the backend.
@@ -69,7 +85,7 @@ The caller commits the transaction.
     cd collective-certificates
     ```
 
-2.  Install this code base.
+2.  Install this code base: the backend, both frontends and the documentation tools.
 
     ```shell
     make install
@@ -90,26 +106,29 @@ The caller commits the transaction.
     make backend-start
     ```
 
-3.  In a new shell session, start the frontend at http://localhost:3000/.
+3.  In a new shell session, start a frontend: Volto at http://localhost:3000/, or Aurora at http://localhost:3100/.
 
     ```shell
-    make frontend-start
+    make volto-start
     ```
 
-Your Plone site is now up and running at http://localhost:3000/. 🎉
+    ```shell
+    make aurora-start
+    ```
 
 ### Local Stack Deployment 📦
 
 Deploy a local Docker Compose environment that includes the following.
 
-- Docker images for Backend and Frontend 🖼️
-- A stack with a Traefik router and a PostgreSQL database 🗃️
-- Accessible at [http://collective-certificates.localhost](http://collective-certificates.localhost) 🌐
+- Docker images for the backend, Volto and Aurora 🖼️
+- A stack with a Traefik router and a Plone ZEO server 🗃️
+- Volto at [http://collective-certificates.localhost](http://collective-certificates.localhost), and Aurora at [http://aurora.collective-certificates.localhost](http://aurora.collective-certificates.localhost) 🌐
 
+Each frontend is a Docker Compose profile, `volto` or `aurora`.
+The hostnames and the image prefix come from the `STACK_*` environment variables.
 Run the following commands in a shell session.
 
 ```shell
-make stack-create-site
 make stack-start
 ```
 
@@ -119,12 +138,19 @@ Your Plone site is now up and running locally. 🚀
 
 This monorepo consists of the following distinct sections:
 
-- **backend**: The Plone backend, installed with uv and mxdev instead of buildout.
-  It contains the `collective.certificates` package, which is published to PyPI.
-  Installation for end users is in [backend/README.md](./backend/README.md).
-- **frontend**: The Volto add-on `@plone-collective/volto-certificates`, in `frontend/packages/volto-certificates`, and the development Volto project around it.
-  Installation for end users is in [frontend/README.md](./frontend/README.md).
-- **docs**: The documentation, published at https://collective.github.io/collective-certificates/.
+- **packages**: the packages that are published.
+  - `packages/collective-certificates`: the Python add-on `collective.certificates`, published to PyPI.
+  - `packages/certificates`: the shared core `@plone-collective/certificates`, with no React UI, published to npm.
+  - `packages/volto-certificates`: the Volto add-on `@plone-collective/volto-certificates`, published to npm.
+  - `packages/aurora-certificates`: the Aurora add-on `@plone-collective/aurora-certificates`, published to npm.
+- **backend**: the Plone 6.2 demo site, installed with uv.
+  It has the `demo` package, with a `volto` and an `aurora` profile for the example content.
+- **volto**: the Volto app that installs the Volto add-on.
+- **aurora**: the Plone Aurora app that installs the Aurora add-on.
+- **docs**: the documentation, published at https://collective.github.io/collective-certificates/.
+
+Each package has its own README, with its install instructions.
+The [volto/README.md](https://github.com/collective/collective-certificates/blob/main/volto/README.md) and [aurora/README.md](https://github.com/collective/collective-certificates/blob/main/aurora/README.md) describe the apps.
 
 ### Why this structure? 🤔
 
@@ -151,13 +177,13 @@ make format
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](https://github.com/collective/collective-certificates/blob/main/backend/pyproject.toml) |
 | backend | `zpretty` | XML and ZCML formatting  | -- |
-| frontend | ESLint | Fixes most common frontend issues | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | prettier | Format JS and Typescript code  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Format Styles (css, less, sass)  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| frontends | ESLint | Fixes most common frontend issues | [`packages/volto-certificates/.eslintrc.js`](https://github.com/collective/collective-certificates/blob/main/packages/volto-certificates/.eslintrc.js) |
+| frontends | prettier | Format JS and Typescript code  | [`volto/.prettierrc`](https://github.com/collective/collective-certificates/blob/main/volto/.prettierrc) |
+| frontends | Stylelint | Format Styles (css, less, sass)  | [`volto/.stylelintrc`](https://github.com/collective/collective-certificates/blob/main/volto/.stylelintrc) |
 
-Formatters can also be run within the `backend` or `frontend` folders.
+Formatters can also be run within the `backend`, `volto` or `aurora` folders.
 
 ### Linting the codebase 🔍
 
@@ -169,25 +195,33 @@ make lint
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](https://github.com/collective/collective-certificates/blob/main/backend/pyproject.toml) |
 | backend | Pyroma | Checks Python package metadata  | -- |
 | backend | check-python-versions | Checks Python version information  | -- |
 | backend | `zpretty` | Checks XML and ZCML formatting  | -- |
-| frontend | ESLint | Checks JS / Typescript lint | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | prettier | Check JS / Typescript formatting  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Check Styles (css, less, sass) formatting  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| frontends | ESLint | Checks JS / Typescript lint | [`packages/volto-certificates/.eslintrc.js`](https://github.com/collective/collective-certificates/blob/main/packages/volto-certificates/.eslintrc.js) |
+| frontends | prettier | Check JS / Typescript formatting  | [`volto/.prettierrc`](https://github.com/collective/collective-certificates/blob/main/volto/.prettierrc) |
+| frontends | Stylelint | Check Styles (css, less, sass) formatting  | [`volto/.stylelintrc`](https://github.com/collective/collective-certificates/blob/main/volto/.stylelintrc) |
 
-Linters can be run individually within the `backend` or `frontend` folders.
+Linters can be run individually within the `backend`, `volto` or `aurora` folders.
 
-## Internationalization 🌐
-
-Generate translation files for Plone and Volto with ease:
+## Tests 🧪
 
 ```shell
-make i18n
+make test
 ```
+
+The frontends' acceptance tests use Playwright: `make ci-acceptance-test` in `volto` and in `aurora`, against the demo backend.
+
+## Documentation 📚
+
+```shell
+make docs-html
+```
+
+The screenshots of the documentation are captured by a script, `make docs-screenshots`, with the demo backend and both frontends running.
 
 ## Credits and acknowledgements 🙏
 
-Generated using [Cookieplone (2.0.2)](https://github.com/plone/cookieplone) and [cookieplone-templates (5443a7e)](https://github.com/plone/cookieplone-templates/commit/5443a7e62d92961adac49d7a705a18526b7e3037) on 2026-10-29 10:28:33.816739.
+Generated using [Cookieplone (2.0.2)](https://github.com/plone/cookieplone) and [cookieplone-templates (5443a7e)](https://github.com/plone/cookieplone-templates/commit/5443a7e62d92961adac49d7a705a18526b7e3037) on 2026-10
 A special thanks to all contributors and supporters!

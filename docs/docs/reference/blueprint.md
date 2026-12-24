@@ -12,11 +12,11 @@ myst:
 # Blueprint
 
 A {term}`blueprint` is a JSON document that places {term}`elements <element>` on the page of a certificate template.
-<!-- source: backend/src/collective/certificates/blueprint/schema.json -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/schema.json -->
 
-The normative definition is the JSON Schema in `backend/src/collective/certificates/blueprint/schema.json`, also shipped as `packages/volto-certificates/src/blueprint/schema.json` in the frontend.
+The normative definition is the JSON Schema in `packages/collective-certificates/src/collective/certificates/blueprint/schema.json`, also shipped as `packages/certificates/src/blueprint/schema.json` in the frontend.
 Both copies are byte-identical.
-<!-- source: backend/src/collective/certificates/blueprint/schema.json -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/schema.json -->
 
 The schema defines no default values.
 Where a property is optional, the last column says what happens when it is absent.
@@ -30,10 +30,10 @@ Where a property is optional, the last column says what happens when it is absen
 | `elements` | array | Required. At most 100 items, each an [element](#elements). Drawn in order, so later elements are on top. | None; required |
 
 No other top-level property is allowed.
-<!-- source: backend/src/collective/certificates/blueprint/schema.json -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/schema.json -->
 
 A new template starts with the page size of an A4 landscape sheet at 300 dpi, `3508` by `2480`, and no elements.
-<!-- source: backend/src/collective/certificates/blueprint/model.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/model.py -->
 
 (page)=
 
@@ -46,7 +46,7 @@ A new template starts with the page size of an A4 landscape sheet at 300 dpi, `3
 
 The page size equals the pixel size of the background image.
 Saving a template with a new background resets the page to match it, and element positions are left alone.
-<!-- source: backend/src/collective/certificates/subscribers/page_sync.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/subscribers/page_sync.py -->
 
 (elements)=
 
@@ -60,7 +60,7 @@ Ids are unique within a blueprint.
 | `id` | string | Required. Matches `^[a-z][a-z0-9_-]{0,31}$`. Unique in the blueprint. | None; required |
 | `type` | string | Required. One of `text`, `image`, `qrcode`. | None; required |
 
-<!-- source: backend/src/collective/certificates/blueprint/schema.json -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/schema.json -->
 
 ### Text elements
 
@@ -86,8 +86,8 @@ Its `(x, y)` is the anchor point, so `anchor` and `baseline` decide where the te
 With `fit` set to `shrink` and `max_width` set, the size is lowered until the rendered text is at most `max_width` wide.
 The size never goes above `size`.
 Without `max_width`, `shrink` changes nothing.
-<!-- source: backend/src/collective/certificates/utils/rendering.py -->
-<!-- source: backend/src/collective/certificates/blueprint/metrics.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/utils/rendering.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/metrics.py -->
 
 ### Image elements
 
@@ -105,13 +105,13 @@ An image element draws one of the template's images, fitted inside its box: the 
 | `rotation` | integer | Optional. Must be `0`. | Not set |
 
 The image is drawn with `preserveAspectRatio="xMidYMid meet"`, so it keeps its proportions inside the box.
-<!-- source: backend/src/collective/certificates/blueprint/svg.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/svg.py -->
 
 An image element whose `asset` names no image is not drawn when rendering.
 Validation reports it as an error ("the template has no ... image") when the template is checked against its images: by the designer's {guilabel}`Apply`, `@validate-blueprint`, `@preview`, `@render` and `@create-certificate`.
 Saving the template checks only `background`, because a template is saved before anything can be added inside it.
-<!-- source: backend/src/collective/certificates/blueprint/validate.py -->
-<!-- source: backend/src/collective/certificates/content/template.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/validate.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/content/template.py -->
 
 ### QR code elements
 
@@ -131,13 +131,13 @@ A QR code element draws a square QR code that encodes its `content` after placeh
 | `rotation` | integer | Optional. Must be `0`. | Not set |
 
 The encoder uses byte mode in UTF-8 and keeps the requested error correction level, without raising it when a larger symbol would fit.
-<!-- source: backend/src/collective/certificates/blueprint/qrcode.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/qrcode.py -->
 
 ## Rotation
 
 `rotation` appears in the schema on every element, but only `0` is valid.
 Version 1 does not support rotation.
-<!-- source: backend/src/collective/certificates/blueprint/schema.json -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/schema.json -->
 
 ## Related
 

@@ -1,0 +1,40 @@
+packages:
+  # Volto, checked out in core/ by mrs-developer
+  - 'core/packages/*'
+  # The packages of this repository that the Volto app uses
+  - '../packages/certificates'
+  - '../packages/volto-certificates'
+  # Add-ons checked out in packages/ by mrs-developer, if any
+  - 'packages/*'
+  - 'packages/**/packages/*'
+
+# The pnpm settings of this project live in the workspace file: the builder's
+# pnpm reads them here, and the Dockerfile keeps them when it merges
+# package.json.
+overrides:
+  '@pmmmwh/react-refresh-webpack-plugin': ^0.5.15
+  react-refresh: ^0.14.2
+  webpack: 'catalog:'
+
+# The build scripts pnpm may run. pnpm 10, the version this project pins, reads
+# the two lists below; pnpm 11 reads `allowBuilds`. Keep them in step.
+onlyBuiltDependencies:
+  - core-js
+  - core-js-pure
+  - es5-ext
+  - esbuild
+  - lightningcss-cli
+  - unrs-resolver
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - cypress
+
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: true
+  core-js-pure: true
+  cypress: false
+  es5-ext: true
+  esbuild: true
+  lightningcss-cli: true
+  unrs-resolver: true

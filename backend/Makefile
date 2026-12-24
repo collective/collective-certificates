@@ -23,7 +23,7 @@ ifeq (, $(shell which $(UV) ))
   $(error "UV=$(UV) not found in $(PATH)")
 endif
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
+REPOSITORY_SETTINGS := $(shell uvx --prerelease=allow --from "repoplone>=2.0.0a5" repoplone settings dump)
 IMAGE_NAME_PREFIX := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.container_images_prefix')
 IMAGE_NAME_SEPARATOR := -
 IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
@@ -33,10 +33,11 @@ IMAGE_NAME=$(IMAGE_NAME_PREFIX_WITH_SEPARATOR)backend:$(IMAGE_TAG)
 
 PLONE_SITE_ID=Plone
 BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-EXAMPLE_CONTENT_FOLDER := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.code_path')/setuphandlers/examplecontent
-PACKAGE_NAME := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.name')
+EXAMPLE_CONTENT_FOLDER := $(BACKEND_FOLDER)/src/demo/examplecontent
+PACKAGE_NAME := demo
 
-VENV_FOLDER=$(BACKEND_FOLDER)/.venv
+REPOSITORY_FOLDER := $(realpath $(BACKEND_FOLDER)/..)
+VENV_FOLDER=$(REPOSITORY_FOLDER)/.venv
 export VIRTUAL_ENV=$(VENV_FOLDER)
 BIN_FOLDER=$(VENV_FOLDER)/bin
 
@@ -144,7 +145,7 @@ format: ## Check and fix code base according to Plone standards
 .PHONY: check-pragmas
 check-pragmas: ## Every coverage pragma carries a reason on the same line
 	@echo "$(GREEN)==> Check coverage pragmas$(RESET)"
-	@$(BIN_FOLDER)/python scripts/check_pragmas.py
+	@$(BIN_FOLDER)/python ../packages/collective-certificates/scripts/check_pragmas.py
 
 .PHONY: typecheck
 typecheck: ## Check type annotations with mypy
@@ -173,8 +174,14 @@ build-image:  ## Build Docker Images
 
 # Acceptance tests
 .PHONY: acceptance-backend-start
+# The demo profile of the frontend under test: volto or aurora.
+ACCEPTANCE_PROFILE ?= volto
+# The port of the acceptance server; CI keeps the default.
+ACCEPTANCE_PORT ?= 55001
+
+.PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 APPLY_PROFILES="$(PACKAGE_NAME):default" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,$(PACKAGE_NAME)" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
+	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=$(ACCEPTANCE_PORT) LISTEN_PORT=$(ACCEPTANCE_PORT) APPLY_PROFILES="$(PACKAGE_NAME):$(ACCEPTANCE_PROFILE)" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,collective.certificates,$(PACKAGE_NAME)" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
 
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images

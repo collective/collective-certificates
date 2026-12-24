@@ -70,7 +70,7 @@ make help
 -   `styles/`: the Vale styles and the accepted vocabulary, in `styles/config/vocabularies/`.
 -   `pyproject.toml` and `uv.lock`: the documentation tools.
 
-The build also publishes the backend's blueprint JSON Schema, `backend/src/collective/certificates/blueprint/schema.json`, as `blueprint.schema.json` at the root of the site, which is the URL in the schema's `$id`.
+The build also publishes the backend's blueprint JSON Schema, `packages/collective-certificates/src/collective/certificates/blueprint/schema.json`, as `blueprint.schema.json` at the root of the site, which is the URL in the schema's `$id`.
 
 
 ## Publishing
