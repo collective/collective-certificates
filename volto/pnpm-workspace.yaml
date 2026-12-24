@@ -16,8 +16,19 @@ overrides:
   react-refresh: ^0.14.2
   webpack: 'catalog:'
 
-# The build scripts pnpm may run. pnpm 11 reads this list, not the
-# `onlyBuiltDependencies` and `ignoredBuiltDependencies` of earlier pnpm.
+# The build scripts pnpm may run. pnpm 10, the version this project pins, reads
+# the two lists below; pnpm 11 reads `allowBuilds`. Keep them in step.
+onlyBuiltDependencies:
+  - core-js
+  - core-js-pure
+  - es5-ext
+  - esbuild
+  - lightningcss-cli
+  - unrs-resolver
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - cypress
+
 allowBuilds:
   '@parcel/watcher': false
   core-js: true

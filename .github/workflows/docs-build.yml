@@ -49,7 +49,11 @@ jobs:
 
       - name: Install Dependencies
         shell: bash
-        run: make install
+        # The documentation tools live in the repository virtual environment,
+        # which the backend install creates first. This job runs in docs/.
+        run: |
+          make -C .. backend-install
+          make install
 
       - name: Check for broken links
         if: ${{ inputs.check-links }}
