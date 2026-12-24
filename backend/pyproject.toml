@@ -1,7 +1,7 @@
 [project]
-name = "collective.certificates"
+name = "demo"
 dynamic = ["version"]
-description = "Generate and store participation certificates for events."
+description = "Demo site of collective.certificates: example content for the Volto and Aurora frontends."
 readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.11"
@@ -17,7 +17,6 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
     "Framework :: Plone",
-    "Framework :: Plone :: 6.1",
     "Framework :: Plone :: 6.2",
     "Framework :: Plone :: Addon",
     "Operating System :: OS Independent",
@@ -29,15 +28,10 @@ classifiers = [
 ]
 dependencies = [
     "Products.CMFPlone",
-    "fonttools",
-    "jsonschema",
-    "Pillow",
+    "collective.certificates",
     "plone.api",
     "plone.restapi",
-    "plone.schema",
     "plone.volto",
-    "resvg-py>=0.5.0",
-    "segno",
 ]
 
 [project.optional-dependencies]
@@ -49,13 +43,36 @@ test = [
     "pytest-cov",
     "pytest-plone>=1.0.0a2",
 ]
+# The documentation in ../docs builds with the virtual environment of this app
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme>=1.4.1",
+    # required by sphinxcontrib.httpexample, remove when it migrates to
+    # importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
+    "setuptools",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-httpdomain",
+    "sphinxcontrib-httpexample",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
+]
 
 [project.urls]
 Homepage = "https://github.com/collective/collective-certificates"
-PyPI = "https://pypi.org/project/collective.certificates"
 Source = "https://github.com/collective/collective-certificates"
 Tracker = "https://github.com/collective/collective-certificates/issues"
-
 
 [project.entry-points."plone.autoinclude.plugin"]
 target = "plone"
@@ -64,7 +81,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/collective/certificates/__init__.py"
+path = "src/demo/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -73,52 +90,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build]
 strict-naming = true
 
-[tool.hatch.build.targets.sdist]
-exclude = [
-  "/.github",
-]
-
 [tool.hatch.build.targets.wheel]
-packages = ["src/collective"]
+packages = ["src/demo"]
 
-[tool.towncrier]
-directory = "news/"
-filename = "CHANGELOG.md"
-start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## {version} ({project_date})"
-template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/collective/collective-certificates/issues/{issue})"
-underlines = ["", "", ""]
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "Feature"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Bugfix"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Internal"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentation"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "tests"
-name = "Tests"
-showcontent = true
+[tool.uv.sources]
+collective-certificates = { path = "../packages/collective-certificates", editable = true }
 
 [tool.ruff]
 target-version = "py311"
@@ -188,32 +164,8 @@ preview = true
 ignore = [
     ".editorconfig",
     ".flake8",
-    "dependabot.yml",
     "mx.ini",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-
-[tool.coverage.run]
-source_pkgs = ["collective.certificates", "tests"]
-branch = true
-parallel = true
-omit = [
-  "src/collective/certificates/locales/*.py",
-]
-
-# Branch coverage, enforced. Every pragma needs a same-line reason, which
-# ``make check-pragmas`` checks.
-[tool.coverage.report]
-fail_under = 100
-show_missing = true
-skip_covered = true
-
-[tool.mypy]
-python_version = "3.11"
-disallow_untyped_defs = true
-ignore_missing_imports = true
-namespace_packages = true
-explicit_package_bases = true
-mypy_path = "src"
+testpaths = ["../packages/collective-certificates/tests", "tests"]

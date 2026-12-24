@@ -1,0 +1,26 @@
+packages:
+  # Volto, checked out in core/ by mrs-developer
+  - 'core/packages/*'
+  # The packages of this repository that the Volto app uses
+  - '../packages/certificates'
+  - '../packages/volto-certificates'
+  # Add-ons checked out in packages/ by mrs-developer, if any
+  - 'packages/*'
+  - 'packages/**/packages/*'
+
+# pnpm 10 reads these settings from the workspace file, not from package.json
+overrides:
+  '@pmmmwh/react-refresh-webpack-plugin': ^0.5.15
+  react-refresh: ^0.14.2
+  webpack: 'catalog:'
+
+onlyBuiltDependencies:
+  - core-js
+  - core-js-pure
+  - es5-ext
+  - esbuild
+  - lightningcss-cli
+  - unrs-resolver
+
+ignoredBuiltDependencies:
+  - '@parcel/watcher'

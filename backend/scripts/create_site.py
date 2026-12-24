@@ -68,7 +68,7 @@ if site_id not in app.objectIds():
 
     if EXAMPLE_CONTENT:
         portal_setup.runAllImportStepsFromProfile(
-            "profile-collective.certificates:initial"
+            "profile-demo:volto"
         )
         transaction.commit()
     app._p_jar.sync()

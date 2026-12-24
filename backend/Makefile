@@ -23,7 +23,7 @@ ifeq (, $(shell which $(UV) ))
   $(error "UV=$(UV) not found in $(PATH)")
 endif
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
+REPOSITORY_SETTINGS := $(shell uvx --prerelease=allow --from "repoplone>=2.0.0a5" repoplone settings dump)
 IMAGE_NAME_PREFIX := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.container_images_prefix')
 IMAGE_NAME_SEPARATOR := -
 IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
@@ -33,10 +33,11 @@ IMAGE_NAME=$(IMAGE_NAME_PREFIX_WITH_SEPARATOR)backend:$(IMAGE_TAG)
 
 PLONE_SITE_ID=Plone
 BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-EXAMPLE_CONTENT_FOLDER := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.code_path')/setuphandlers/examplecontent
-PACKAGE_NAME := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.name')
+EXAMPLE_CONTENT_FOLDER := $(BACKEND_FOLDER)/src/demo/examplecontent
+PACKAGE_NAME := demo
 
-VENV_FOLDER=$(BACKEND_FOLDER)/.venv
+REPOSITORY_FOLDER := $(realpath $(BACKEND_FOLDER)/..)
+VENV_FOLDER=$(REPOSITORY_FOLDER)/.venv
 export VIRTUAL_ENV=$(VENV_FOLDER)
 BIN_FOLDER=$(VENV_FOLDER)/bin
 
