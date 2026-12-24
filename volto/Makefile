@@ -106,9 +106,10 @@ release: ## Release the add-on on npmjs.org
 release-dry-run: ## Dry-run the release of the add-on on npmjs.org
 	pnpm release
 
-BACKEND_RESOURCES=$(CURRENT_DIR)/../backend/tests/_resources
-BACKEND_SCHEMA=$(CURRENT_DIR)/../backend/src/collective/certificates/blueprint/schema.json
-ADDON_DIR=$(CURRENT_DIR)/packages/volto-certificates
+BACKEND_RESOURCES=$(CURRENT_DIR)/../packages/collective-certificates/tests/_resources
+BACKEND_SCHEMA=$(CURRENT_DIR)/../packages/collective-certificates/src/collective/certificates/blueprint/schema.json
+# The shared core package holds the blueprint code and its fixtures
+ADDON_DIR=$(CURRENT_DIR)/../packages/certificates
 ADDON_FIXTURES=$(ADDON_DIR)/__fixtures__
 
 .PHONY: fixtures
@@ -176,6 +177,10 @@ acceptance-test: ## Start the acceptance tests in interactive (UI) mode
 .PHONY: ci-acceptance-test
 ci-acceptance-test: ## Run the acceptance tests in headless mode for CI
 	pnpm exec playwright test --reporter=list,html
+
+.PHONY: docs-screenshots
+docs-screenshots: ## Capture the documentation screenshots of the Volto frontend (the demo backend and Volto must be running)
+	CAPTURE_SCREENSHOTS=1 pnpm exec playwright test acceptance/tests/docs-screenshots.spec.ts
 
 .PHONY: build-image
 build-image:  ## Build Docker Image

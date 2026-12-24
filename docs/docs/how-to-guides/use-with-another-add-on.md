@@ -13,7 +13,7 @@ myst:
 
 Use this guide when another add-on, such as an event add-on, knows who attended and issues a certificate for each attendee.
 The other add-on calls [`create_certificate()`](../reference/python-api.md) and passes the values it already has.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## What the other add-on provides
 
@@ -22,7 +22,7 @@ The other add-on needs three things:
 - The template: a `CertificateTemplate` object, usually found by UID or path and stored in its own settings.
 - The values: a dictionary with one entry per token the template uses, except the computed ones.
 - The container: the folder where the certificates go, as a path or as the folder object.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Call it when an attendance is confirmed
 
@@ -51,10 +51,10 @@ def issue_certificate(attendee, event):
 ```
 
 The names `attendee`, `event` and their attributes are placeholders for the other add-on's objects.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 Dates must be ISO strings (`YYYY-MM-DD`), because the `date` filter rejects anything else.
-<!-- source: backend/src/collective/certificates/blueprint/template.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/blueprint/template.py -->
 
 ## Permissions
 
@@ -62,19 +62,19 @@ Dates must be ISO strings (`YYYY-MM-DD`), because the `date` filter rejects anyt
 If the code runs for a user who does not hold the Add Certificate permission in the folder, the call raises `Unauthorized`.
 The permission is granted as described in [install](install.md).
 Run the call as a user with the right roles, or create the certificates in a block that adopts a suitable role.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Transactions
 
 The function does not commit.
 Inside a request, Plone commits when the request succeeds.
 In a script or a background job, commit after the loop.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Store the template
 
 Keep the template's UID in the other add-on's settings, not its path, because a path changes when content is moved and a UID does not.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Related
 

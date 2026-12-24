@@ -13,7 +13,7 @@ myst:
 
 The [designer](../tutorials/your-first-certificate-template.md) listens to these keys while it is open.
 On macOS, `Cmd` works where `Ctrl` is listed.
-<!-- source: frontend/packages/volto-certificates/src/helpers/keyboard.ts -->
+<!-- source: packages/volto-certificates/src/helpers/keyboard.ts -->
 
 | Keys | Action |
 | --- | --- |
@@ -27,8 +27,8 @@ On macOS, `Cmd` works where `Ctrl` is listed.
 | Arrow keys | Move the selected element by 1 page pixel |
 | `Shift` + arrow keys | Move the selected element by 10 page pixels |
 
-<!-- source: frontend/packages/volto-certificates/src/helpers/keyboard.ts -->
-<!-- source: frontend/packages/volto-certificates/src/components/Designer/Designer.tsx -->
+<!-- source: packages/volto-certificates/src/helpers/keyboard.ts -->
+<!-- source: packages/volto-certificates/src/components/Designer/Designer.tsx -->
 
 Notes:
 
@@ -37,7 +37,7 @@ Notes:
   Without a selection, arrow keys do nothing.
 - The zoom levels the `+` and `-` keys step through, and the snapping distance, come from the designer settings: `zoomSteps`, `nudgeStep` (1 by default) and `snapTolerance` (10 by default).
   They are read from the frontend configuration at `config.settings.certificates.designer`.
-<!-- source: frontend/packages/volto-certificates/src/config/settings.ts -->
+<!-- source: packages/volto-certificates/src/config/settings.ts -->
 
 ## Related
 

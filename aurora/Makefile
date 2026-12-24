@@ -194,6 +194,10 @@ acceptance-test: ## Start the acceptance tests in interactive (UI) mode
 ci-acceptance-test: ## Run the acceptance tests in headless mode for CI
 	pnpm exec playwright test --reporter=list,html
 
+.PHONY: docs-screenshots
+docs-screenshots: ## Capture the documentation screenshots of the Aurora frontend (the demo backend and Aurora must be running)
+	CAPTURE_SCREENSHOTS=1 pnpm exec playwright test acceptance/tests/docs-screenshots.spec.ts
+
 .PHONY: build-image
 build-image:  ## Build Docker Image
 	@DOCKER_BUILDKIT=1 docker build .. -t $(IMAGE_NAME) -f Dockerfile --build-arg AURORA_VERSION=$(AURORA_VERSION)

@@ -19,6 +19,13 @@ This part of the documentation contains reference material: the blueprint format
 ````{grid} 1 1 2 2
 :gutter: 3
 
+```{grid-item-card} 🧩 Components
+:link: components
+:link-type: doc
+
+Each component in Volto and in Aurora, side by side, with its screenshots.
+```
+
 ```{grid-item-card} 📐 Blueprint
 :link: blueprint
 :link-type: doc
@@ -67,6 +74,7 @@ The keys of the certificate designer.
 :maxdepth: 1
 :hidden: true
 
+components
 blueprint
 placeholder-language
 fields

@@ -13,7 +13,7 @@ myst:
 
 Use this guide when your code creates certificates: a script, a migration, or another add-on.
 The function is `create_certificate()`, described in [the Python API reference](../reference/python-api.md).
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Before you start
 
@@ -21,7 +21,7 @@ The function is `create_certificate()`, described in [the Python API reference](
 - A folder exists where the certificates go, such as `/certificates`.
 - The code runs as a user who holds the Add Certificate permission in that folder.
   The function uses the caller's permissions, and [install](install.md) explains how to grant it.
-  <!-- source: backend/src/collective/certificates/api/__init__.py -->
+  <!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Create one certificate
 
@@ -47,13 +47,13 @@ api.content.get_uuid(certificate)
 
 Provide a value for every token the template's blueprint uses, except `certificate_uid` and `verification_url`, which the function fills in.
 If you miss one, the function raises `MissingFields` and creates nothing.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
-<!-- source: backend/tests/api/test_create_certificate.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/tests/api/test_create_certificate.py -->
 
 ## Choose the format and the file name
 
 Pass `format="png"` for a PNG instead of a PDF, and `filename="name.png"` to set the file name.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Handle errors
 
@@ -73,14 +73,14 @@ except TemplateRenderError as exc:
     print("Cannot render:", exc)
 ```
 
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Commit the transaction
 
 The function does not commit.
 In a script, call `transaction.commit()` after the last certificate.
 In a request handler, the request commits when it finishes successfully.
-<!-- source: backend/src/collective/certificates/api/__init__.py -->
+<!-- source: packages/collective-certificates/src/collective/certificates/api/__init__.py -->
 
 ## Run it from the Plone console
 

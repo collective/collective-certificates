@@ -115,10 +115,11 @@ backend-test: ## Test the backend and the add-on
 # Environment
 ###########################################
 .PHONY: install
-install: ## Install the backend and both frontends
+install: ## Install the backend, both frontends and the documentation tools
 	$(MAKE) backend-install
 	$(MAKE) volto-install
 	$(MAKE) aurora-install
+	$(MAKE) docs-install
 
 .PHONY: clean
 clean: ## Clean the installations
@@ -153,9 +154,18 @@ test: backend-test volto-test aurora-test ## Test the codebase
 ###########################################
 # Documentation
 ###########################################
+.PHONY: docs-install
+docs-install: ## Install the documentation tools in the repository virtual environment
+	$(MAKE) -C "./docs/" install
+
 .PHONY: docs-html
 docs-html: ## Build the documentation in docs/_build/html
 	$(MAKE) -C "./docs/" html
+
+.PHONY: docs-screenshots
+docs-screenshots: ## Capture the documentation screenshots of both frontends (the backend and both frontends must be running)
+	$(MAKE) -C "./volto/" docs-screenshots
+	$(MAKE) -C "./aurora/" docs-screenshots
 
 ###########################################
 # Container images, built from this root

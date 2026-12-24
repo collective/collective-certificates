@@ -1,20 +1,26 @@
 ---
 myst:
   html_meta:
-    "description": "Install Attendance Certificates for Plone in a Plone 6 backend and a Volto 19 frontend."
-    "property=og:description": "Install Attendance Certificates for Plone in a Plone 6 backend and a Volto 19 frontend."
+    "description": "Install Attendance Certificates for Plone in a Plone 6.2 backend, with the Volto or the Aurora frontend."
+    "property=og:description": "Install Attendance Certificates for Plone in a Plone 6.2 backend, with the Volto or the Aurora frontend."
     "property=og:title": "Install Attendance Certificates for Plone"
-    "keywords": "Plone, Attendance Certificates for Plone, install, Volto, how-to"
+    "keywords": "Plone, Attendance Certificates for Plone, install, Volto, Aurora, how-to"
 ---
 
 (how-to-install)=
 
 # Install Attendance Certificates for Plone
 
-This guide installs the add-on in an existing Plone 6 site with a Volto frontend.
-You need Plone 6.1 or 6.2 on Python 3.11 to 3.14, and a Volto 19 project.
-<!-- source: backend/pyproject.toml -->
-<!-- source: frontend/packages/volto-certificates/package.json -->
+This guide installs the add-on in an existing Plone 6.2 site, and then one frontend for it: Volto or Aurora.
+You need Plone 6.2 on Python 3.11 to 3.14.
+For Volto you need a Volto 19 project, and for Aurora a project of Plone Aurora `1.0.0-alpha.39` or later.
+<!-- source: packages/collective-certificates/pyproject.toml -->
+<!-- source: packages/volto-certificates/package.json -->
+<!-- source: packages/aurora-certificates/package.json -->
+
+Both frontends work with the same backend and the same data.
+Choose the one that your site uses: Volto is the Plone 6 frontend built with React and Semantic UI, and Aurora is the Plone Aurora frontend built with Quanta.
+The screenshots of the documentation show both, side by side, in [components](../reference/components.md).
 
 ## Backend
 
@@ -25,31 +31,29 @@ You need Plone 6.1 or 6.2 on Python 3.11 to 3.14, and a Volto 19 project.
     uv add collective.certificates
     ```
 
-    <!-- source: backend/pyproject.toml -->
+    <!-- source: packages/collective-certificates/pyproject.toml -->
 
 2. Restart the Plone instance.
    The package registers itself with `plone.autoinclude.plugin`, so Plone loads its ZCML at startup and no `zcml` line is needed.
-   <!-- source: backend/pyproject.toml -->
+   <!-- source: packages/collective-certificates/pyproject.toml -->
 
-3. In the Plone site, open **Site Setup**, then **Add-ons**, and install **Attendance Certificates for Plone: Install**.
-   This profile depends on `plone.volto`, and it adds the **Certificate Template** and **Certificate** content types.
-   <!-- source: backend/src/collective/certificates/profiles/default/metadata.xml -->
-   <!-- source: backend/src/collective/certificates/profiles/default/types/CertificateTemplate.xml -->
+3. In the Plone site, open **Site Setup**, then **Add-ons**, and install **Attendance Certificates for Plone**.
+   The profile depends on `plone.volto`, and it adds the **Certificate Template** and **Certificate** content types.
+   <!-- source: packages/collective-certificates/src/collective/certificates/profiles/default/metadata.xml -->
+   <!-- source: packages/collective-certificates/src/collective/certificates/profiles/default/types/CertificateTemplate.xml -->
 
-Installing the example content profile, **Attendance Certificates for Plone: Example content**, is optional.
-It creates content that shows the add-on in use, including a certificate template named `starfleet-academy-certificate` at the site root, with a background, a signature as an **Image** item inside it, a design and sample data, ready to open in the designer.
-<!-- source: backend/src/collective/certificates/profiles.zcml -->
-<!-- source: backend/src/collective/certificates/setuphandlers/examplecontent/content/91eb003156424878a0d93b5742461db6/data.json -->
-<!-- source: backend/src/collective/certificates/setuphandlers/examplecontent/content/a5aa5336a75e452b96d8c82b5c20463e/data.json -->
-
-<!-- source: backend/src/collective/certificates/profiles/default/workflows.xml -->
+The package ships no example content.
+The repository of the add-on has a demo site for each frontend, in its `backend` folder: the `demo` package, with a `volto` and an `aurora` profile.
+Use them to try the add-on, not in a production site.
+<!-- source: backend/src/demo/profiles/volto/metadata.xml -->
+<!-- source: backend/src/demo/profiles/aurora/metadata.xml -->
 
 ## Grant the add permissions
 
 The install profile grants the add permissions to no role, not even Manager.
 Until the site grants them, the **Add** menu does not offer **Certificate Template** or **Certificate**, and the REST and Python APIs cannot create certificates.
-<!-- source: backend/src/collective/certificates/profiles/default/rolemap.xml -->
-<!-- source: backend/src/collective/certificates/permissions.zcml -->
+<!-- source: packages/collective-certificates/src/collective/certificates/profiles/default/rolemap.xml -->
+<!-- source: packages/collective-certificates/src/collective/certificates/permissions.zcml -->
 
 The two permissions are **collective.certificates: Add CertificateTemplate** and **collective.certificates: Add Certificate**.
 Grant them in the **Security** tab of the site root in the ZMI, or in a `rolemap.xml` file of a policy profile.
@@ -76,16 +80,18 @@ This example grants both permissions to Manager and Site Administrator:
 </rolemap>
 ```
 
-The example content profile grants both permissions to Manager.
-<!-- source: backend/src/collective/certificates/profiles/initial/rolemap.xml -->
+<!-- source: packages/collective-certificates/src/collective/certificates/profiles/default/rolemap.xml -->
 
-## Frontend
+## Frontend: Volto
 
 1. Add the package to your Volto project's dependencies, then install it.
+   It needs the shared package `@plone-collective/certificates`, which comes with it.
 
     ```shell
     pnpm add @plone-collective/volto-certificates
     ```
+
+    <!-- source: packages/volto-certificates/package.json -->
 
 2. Add it to the `addons` list of `volto.config.js`:
 
@@ -93,21 +99,50 @@ The example content profile grants both permissions to Manager.
     const addons = ["@plone-collective/volto-certificates"];
     ```
 
-    <!-- source: frontend/volto.config.js -->
+    <!-- source: volto/volto.config.js -->
 
 3. Restart the frontend.
    The designer widgets are registered by the add-on's configuration, so the template edit form shows the **Design** field once Volto is running with the add-on.
-   <!-- source: frontend/packages/volto-certificates/src/index.ts -->
-   <!-- source: frontend/packages/volto-certificates/src/config/widgets.ts -->
+   <!-- source: packages/volto-certificates/src/index.ts -->
+   <!-- source: packages/volto-certificates/src/config/widgets.ts -->
+
+## Frontend: Aurora
+
+1. Add the package to your Aurora project's dependencies, then install it.
+   It needs the shared package `@plone-collective/certificates`, which comes with it.
+
+    ```shell
+    pnpm add @plone-collective/aurora-certificates
+    ```
+
+    <!-- source: packages/aurora-certificates/package.json -->
+
+2. Register it in `registry.config.ts`, next to the add-ons of Aurora itself:
+
+    ```typescript
+    import { addons } from '@plone/aurora/registry.config';
+
+    addons.push('@plone-collective/aurora-certificates');
+
+    export { addons };
+    ```
+
+    <!-- source: aurora/registry.config.ts -->
+
+3. Restart the frontend.
+   The certificate views, the verification page and the widgets are registered by the add-on's configuration, so the template edit form shows the **Design** field once Aurora is running with the add-on.
+   <!-- source: packages/aurora-certificates/index.ts -->
+   <!-- source: packages/aurora-certificates/config/routes.ts -->
 
 ## Check the installation
 
 - The **Add** menu of a folder offers **Certificate Template**, once the add permissions are granted.
 - Editing a template shows a **Design** field with an **Open designer** button, once a background image is uploaded.
 
-If the designer does not appear, check that the frontend was restarted with the add-on in `addons`, and that the backend profile is installed.
+If the designer does not appear, check that the frontend was restarted with the add-on registered, and that the backend profile is installed.
 
 ## Next steps
 
 - [Your first certificate template](../tutorials/your-first-certificate-template.md), to design a template and create a certificate.
+- [Components](../reference/components.md), to see each component in Volto and in Aurora.
 - [Add a font](add-a-font.md), to use fonts beyond the bundled ones.

@@ -354,7 +354,8 @@ source_replacements = {
 # backend's copy, the source of truth, at that path.
 BLUEPRINT_SCHEMA = (
     Path(__file__).parents[2]
-    / "backend"
+    / "packages"
+    / "collective-certificates"
     / "src"
     / "collective"
     / "certificates"
