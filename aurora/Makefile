@@ -40,7 +40,7 @@ export PLONE_VERSION := $(call setting,.components[] | select(.name == "backend"
 
 DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
 
-# The Plone site of the demo project in `../backend`, with collective.imageeditor
+# The Plone site of the demo project in `../backend`, with collective.certificates
 PLONE_API_PATH ?= http://localhost:8080/Plone
 
 .PHONY: help

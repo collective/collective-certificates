@@ -2,7 +2,7 @@
 # Built from the repository root: `docker build . -f aurora/Dockerfile`.
 # The version of `@plone/aurora` in the `configDependencies` of
 # `pnpm-workspace.yaml`. `make build-image` and the CI pass it.
-ARG AURORA_VERSION=1.0.0-alpha.38
+ARG AURORA_VERSION=1.0.0-alpha.39
 FROM plone/aurora-builder:${AURORA_VERSION} AS builder
 
 # The app, without what `.dockerignore` lists, over the project of the builder
@@ -29,7 +29,7 @@ FROM plone/aurora-prod-config:${AURORA_VERSION}
 
 LABEL maintainer="Simples Consultoria" \
       org.label-schema.name="collective-certificates-aurora" \
-      org.label-schema.description="Plone Aurora with the image editor add-on." \
+      org.label-schema.description="Plone Aurora with the attendance certificates add-on." \
       org.label-schema.vendor="Simples Consultoria"
 
 # The image runs `node server.js ./build/server/index.js` on port 3000.

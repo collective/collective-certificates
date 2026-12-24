@@ -1,6 +1,6 @@
 # Plone Aurora app of collective-certificates
 
-This folder is a Plone Aurora app that installs the add-on [`@plone-collective/aurora-certificates`](../packages/aurora-certificates) from `../packages/aurora-certificates`, and the editor it shares with the Volto add-on, [`@plone-collective/certificates`](../packages/certificates), from `../packages/certificates`.
+This folder is a Plone Aurora app that installs the add-on [`@plone-collective/aurora-certificates`](../packages/aurora-certificates) from `../packages/aurora-certificates`, and the core it shares with the Volto add-on, [`@plone-collective/certificates`](../packages/certificates), from `../packages/certificates`.
 It's where the add-on is developed and tested.
 
 It's a standard React Router app: `app/`, `react-router.config.ts` and `vite.config.ts` come with `@plone/aurora`, from npm.
@@ -30,7 +30,7 @@ Install the app, and build the core.
 make install
 ```
 
-The app runs against the Plone site of the repository's backend, with `collective.imageeditor`.
+The app runs against the Plone site of the repository's demo backend, with `collective.certificates` and the example content of the `aurora` profile.
 From the repository's root, install the backend, create the site, then start it.
 
 ```shell
@@ -45,7 +45,6 @@ In a separate terminal session, start Plone Aurora on http://localhost:3100.
 make start
 ```
 
-To use a site without `collective.imageeditor` instead, start a Docker-based backend with `make backend-docker-start`: the editor then uses its defaults.
 
 Run `make help` to list the available commands.
 
@@ -85,7 +84,7 @@ make lint       # ESLint, Prettier and Stylelint, in analyze mode
 make format     # ESLint, Prettier and Stylelint, in fix mode
 make typecheck  # tsc on the app and the add-on
 make i18n       # Check that the add-on's translations have the same keys
-make test       # Unit tests of the add-on
+make test       # Unit tests of the add-on and of the core
 ```
 
 Plone Aurora has no message extraction: the translations of the add-on are in `../packages/aurora-certificates/locales/<language>/common.json`.
@@ -100,8 +99,6 @@ make storybook-build    # Build Storybook in .storybook-build
 make storybook-test     # Test every story of the build (render, play functions, accessibility)
 ```
 
-`make storybook-start` in the repository's root also starts the Volto app's Storybook, and shows it in this one as a reference.
-See "Working on this Storybook" in its guides.
 
 ## Acceptance tests
 

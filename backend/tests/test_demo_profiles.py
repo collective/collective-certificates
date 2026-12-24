@@ -113,3 +113,30 @@ class TestExampleTemplate:
         """The sample data covers every field the design uses."""
         png = render(self.template, dict(self.template.sample_data), "png")
         assert png.startswith(b"\x89PNG")
+
+
+class ExampleCertificateTests:
+    """Both example profiles ship an issued certificate, for the views and /verify."""
+
+    CERTIFICATE_PATH = "/starfleet-academy-certificate-jean-luc-picard"
+
+    @pytest.fixture(autouse=True)
+    def _setup(self, portal) -> None:
+        self.portal = portal
+
+    def test_issued_certificate(self):
+        """The example certificate is issued, with its PDF and its fingerprint."""
+        certificate = api.content.get(path=self.CERTIFICATE_PATH)
+        assert certificate.portal_type == "Certificate"
+        assert api.content.get_state(certificate) == "issued"
+        assert certificate.file_hash
+
+
+@pytest.mark.portal(profiles=["demo:volto"])
+class TestVoltoCertificate(ExampleCertificateTests):
+    pass
+
+
+@pytest.mark.portal(profiles=["demo:aurora"])
+class TestAuroraCertificate(ExampleCertificateTests):
+    pass
