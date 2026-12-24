@@ -14,7 +14,20 @@ import {
   STORY_LEVELS,
 } from '../../.storybook/fixtures';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 function props(overrides: Partial<DesignerProps> = {}): DesignerProps {
   return {
@@ -57,12 +70,18 @@ describe('Designer', () => {
 
   it('lists the elements, and shows the properties of the one selected', async () => {
     render(<Designer {...props()} />);
-    expect(screen.getByRole('heading', { name: 'Properties' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Properties' }),
+    ).toBeInTheDocument();
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: /Text name/ }));
-    expect(screen.getByRole('heading', { name: 'Properties — Text' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Properties — Text' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Selected: name')).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Identifier' })).toHaveValue('name');
+    expect(screen.getByRole('textbox', { name: 'Identifier' })).toHaveValue(
+      'name',
+    );
   });
 
   it('moves the selected element with the arrow keys, by the nudge step', async () => {
@@ -82,14 +101,18 @@ describe('Designer', () => {
     press('Delete');
     expect(screen.queryByRole('button', { name: /Text period/ })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Undo' }));
-    expect(screen.getByRole('button', { name: /Text period/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Text period/ }),
+    ).toBeInTheDocument();
   });
 
   it('adds a text element and selects it', async () => {
     render(<Designer {...props()} />);
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Add text' }));
-    expect(screen.getByRole('heading', { name: 'Properties — Text' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Properties — Text' }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Selected: text/)).toBeInTheDocument();
   });
 
@@ -117,9 +140,13 @@ describe('Designer', () => {
     press('ArrowRight');
     press('Escape');
     const confirm = screen.getByRole('alertdialog');
-    expect(within(confirm).getByText('Discard the changes made in the designer?')).toBeInTheDocument();
+    expect(
+      within(confirm).getByText('Discard the changes made in the designer?'),
+    ).toBeInTheDocument();
     expect(onCancel).not.toHaveBeenCalled();
-    await user.click(within(confirm).getByRole('button', { name: 'Keep editing' }));
+    await user.click(
+      within(confirm).getByRole('button', { name: 'Keep editing' }),
+    );
     expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(onCancel).not.toHaveBeenCalled();
   });
@@ -146,21 +173,34 @@ describe('Designer', () => {
     const { rerender } = render(
       <Designer
         {...props({
-          blueprint: { ...STORY_BLUEPRINT, elements: [{ ...STORY_BLUEPRINT.elements[0], x: 5000 }] },
+          blueprint: {
+            ...STORY_BLUEPRINT,
+            elements: [{ ...STORY_BLUEPRINT.elements[0], x: 5000 }],
+          },
         })}
       />,
     );
-    expect(screen.getByRole('alert')).toHaveTextContent('title: the element does not fit on the page.');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'title: the element does not fit on the page.',
+    );
     rerender(
       <Designer
         {...props({
           applyFailed: true,
-          serverErrors: [{ element: null, path: '/elements', message: 'The server refused.' }],
+          serverErrors: [
+            {
+              element: null,
+              path: '/elements',
+              message: 'The server refused.',
+            },
+          ],
         })}
       />,
     );
     expect(screen.getByRole('alert')).toHaveTextContent('The server refused.');
-    expect(screen.getByRole('alert')).toHaveTextContent('The preview cannot be drawn: @validate-blueprint');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'The preview cannot be drawn: @validate-blueprint',
+    );
   });
 
   it('offers to fit the template to a background of another size', async () => {
@@ -174,9 +214,13 @@ describe('Designer', () => {
         })}
       />,
     );
-    expect(screen.getByRole('status')).toHaveTextContent('The page is 1754×1240 but the background is 2000×1000.');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'The page is 1754×1240 but the background is 2000×1000.',
+    );
     const user = userEvent.setup();
-    await user.click(screen.getByRole('button', { name: 'Fit template to background' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Fit template to background' }),
+    );
     expect(screen.queryByRole('status')).toBeNull();
   });
 });

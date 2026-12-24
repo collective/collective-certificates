@@ -29,6 +29,21 @@ export async function expectNoAccessibilityViolations(
   options: string | AccessibilityOptions = {},
 ): Promise<void> {
   const { scope, exclude = [] } = typeof options === 'string' ? { scope: options } : options;
+  // A dialog or a menu fades in: a colour read in the middle of the fade is
+  // a blend with the page behind it, not the colour the user sees. Wait for
+  // the finite animations to end (the endless spinners do not count).
+  await page.waitForFunction(
+    () =>
+      document
+        .getAnimations()
+        .every(
+          (animation) =>
+            animation.playState !== 'running' ||
+            (animation.effect?.getTiming().iterations ?? 1) === Infinity,
+        ),
+    undefined,
+    { timeout: 10_000 },
+  );
   let builder = new AxeBuilder({ page }).withTags(WCAG_TAGS);
   if (scope) builder = builder.include(scope);
   for (const selector of exclude) builder = builder.exclude(selector);

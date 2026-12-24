@@ -16,7 +16,11 @@ import {
   undo,
   updateElement,
 } from '@plone-collective/certificates/blueprint/ops';
-import type { Blueprint, Element, ElementType } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  Element,
+  ElementType,
+} from '@plone-collective/certificates/blueprint/model';
 import type { History } from '@plone-collective/certificates/blueprint/ops';
 
 export interface DesignerState {

@@ -44,7 +44,11 @@ describe('Toolbar', () => {
   });
 
   it('disables what needs a selection or a step to undo', () => {
-    render(<Toolbar {...props({ hasSelection: false, canUndo: false, canRedo: false })} />);
+    render(
+      <Toolbar
+        {...props({ hasSelection: false, canUndo: false, canRedo: false })}
+      />,
+    );
     expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Duplicate' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();

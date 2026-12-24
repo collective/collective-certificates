@@ -15,10 +15,9 @@ type Story = StoryObj<typeof meta>;
 export const Saved: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('img', { name: 'Server preview' })).toHaveAttribute(
-      'src',
-      '/@certificate-preview/news/template?format=png',
-    );
+    await expect(
+      canvas.getByRole('img', { name: 'Server preview' }),
+    ).toHaveAttribute('src', '/@certificate-preview/news/template?format=png');
   },
 };
 
@@ -26,6 +25,8 @@ export const Unsaved: Story = {
   args: { templatePath: null },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Save the template to see the server preview.')).toBeInTheDocument();
+    await expect(
+      canvas.getByText('Save the template to see the server preview.'),
+    ).toBeInTheDocument();
   },
 };

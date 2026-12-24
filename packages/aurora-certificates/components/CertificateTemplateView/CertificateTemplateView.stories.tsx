@@ -25,16 +25,24 @@ type Story = StoryObj<typeof meta>;
 export const Editable: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('button', { name: 'Download CSV template' })).toBeInTheDocument();
-    await expect(canvas.getByRole('button', { name: 'Create certificates from CSV' })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('button', { name: 'Download CSV template' }),
+    ).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('button', { name: 'Create certificates from CSV' }),
+    ).toBeInTheDocument();
   },
 };
 
 export const ReadOnly: Story = {
-  args: { content: { ...STORY_TEMPLATE, '@components': { actions: { object: [] } } } },
+  args: {
+    content: { ...STORY_TEMPLATE, '@components': { actions: { object: [] } } },
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.queryByRole('button', { name: 'Download CSV template' })).toBeNull();
+    await expect(
+      canvas.queryByRole('button', { name: 'Download CSV template' }),
+    ).toBeNull();
   },
 };
 

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { TEMPLATE_PATH } from './support/config';
 import { cloneTemplate, deleteItem, getItem } from './support/backend';
 import { loginAs } from './support/auth';
-import { expectNoAccessibilityViolations } from './support/accessibility';
+import { expectNoAccessibilityViolations, VOLTO_CORE_EXCLUSIONS } from './support/accessibility';
 import { openPage } from './support/navigation';
 
 /**
@@ -59,6 +59,6 @@ test.describe('Sample data widget', () => {
     await openPage(page, editPath);
     await page.getByRole('button', { name: 'Edit sample data' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
   });
 });

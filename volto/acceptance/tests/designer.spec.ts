@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { TEMPLATE_PATH } from './support/config';
 import { cloneTemplate, deleteItem, getItem } from './support/backend';
 import { loginAs } from './support/auth';
-import { expectNoAccessibilityViolations } from './support/accessibility';
+import { expectNoAccessibilityViolations, VOLTO_CORE_EXCLUSIONS } from './support/accessibility';
 import { openPage } from './support/navigation';
 
 /**
@@ -175,10 +175,10 @@ test.describe('Blueprint widget and designer', () => {
   test('has no accessibility violations, in the edit form and in the designer', async ({ page }) => {
     await openPage(page, editPath);
     await expect(page.getByText('9 elements', { exact: true })).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
 
     await page.getByRole('button', { name: 'Open designer' }).click();
     await expect(designerOf(page)).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
   });
 });

@@ -16,7 +16,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('rowheader', { name: 'Full name' })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('rowheader', { name: 'Full name' }),
+    ).toBeInTheDocument();
     // Computed fields are left out.
     await expect(canvas.queryByText('Certificate ID')).toBeNull();
   },

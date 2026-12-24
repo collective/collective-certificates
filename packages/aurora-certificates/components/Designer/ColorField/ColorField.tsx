@@ -15,7 +15,12 @@ export interface ColorFieldProps {
  * A color picker beside a text input, for those who type colors or cannot
  * use the picker. Only valid `#rrggbb` values reach `onChange`.
  */
-export default function ColorField({ id, label, value, onChange }: ColorFieldProps) {
+export default function ColorField({
+  id,
+  label,
+  value,
+  onChange,
+}: ColorFieldProps) {
   const { t } = useTranslation();
   const [text, setText] = useState(value);
   useEffect(() => setText(value), [value]);

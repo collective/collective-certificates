@@ -2,7 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import PropertiesPanel from './PropertiesPanel';
 import { expect, fn, within } from '../../../.storybook/test';
 import '../../../.storybook/mock-api';
-import { STORY_BLUEPRINT, STORY_FIELDS, STORY_FONTS, STORY_KINDS, STORY_LEVELS } from '../../../.storybook/fixtures';
+import {
+  STORY_BLUEPRINT,
+  STORY_FIELDS,
+  STORY_FONTS,
+  STORY_KINDS,
+  STORY_LEVELS,
+} from '../../../.storybook/fixtures';
 
 const meta = {
   title: 'Certificates/Designer/PropertiesPanel',
@@ -27,14 +33,26 @@ type Story = StoryObj<typeof meta>;
 export const Text: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('textbox', { name: 'Identifier' })).toHaveValue('name');
-    await expect(canvas.getByRole('textbox', { name: 'Content' })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('textbox', { name: 'Identifier' }),
+    ).toHaveValue('name');
+    await expect(
+      canvas.getByRole('textbox', { name: 'Content' }),
+    ).toBeInTheDocument();
   },
 };
 
 export const Image: Story = {
   args: {
-    element: { id: 'signature', type: 'image', x: 100, y: 200, width: 300, height: 150, asset: 'signature' },
+    element: {
+      id: 'signature',
+      type: 'image',
+      x: 100,
+      y: 200,
+      width: 300,
+      height: 150,
+      asset: 'signature',
+    },
   },
 };
 

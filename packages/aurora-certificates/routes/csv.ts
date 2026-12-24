@@ -1,4 +1,8 @@
-import { RouterContextProvider, type LoaderFunctionArgs, type ActionFunctionArgs } from 'react-router';
+import {
+  RouterContextProvider,
+  type LoaderFunctionArgs,
+  type ActionFunctionArgs,
+} from 'react-router';
 import { ploneClientContext } from '@plone/aurora/app/middleware.server';
 import { splatPath } from './proxy';
 
@@ -14,7 +18,9 @@ export async function loader({
 }: LoaderFunctionArgs<RouterContextProvider>) {
   const cli = context.get(ploneClientContext);
   try {
-    const { data } = await cli.getCertificatesCsv({ path: splatPath(params['*']) });
+    const { data } = await cli.getCertificatesCsv({
+      path: splatPath(params['*']),
+    });
     return Response.json(data);
   } catch (error) {
     const { status, data } = error as { status?: number; data?: unknown };

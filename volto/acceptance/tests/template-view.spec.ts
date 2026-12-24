@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { TEMPLATE_PATH } from './support/config';
 import { loginAs } from './support/auth';
-import { expectNoAccessibilityViolations } from './support/accessibility';
+import { expectNoAccessibilityViolations, VOLTO_CORE_EXCLUSIONS } from './support/accessibility';
 import { openPage } from './support/navigation';
 
 /**
@@ -59,6 +59,6 @@ test.describe('Certificate template view', () => {
   test('has no accessibility violations', async ({ page }) => {
     await openPage(page, TEMPLATE_PATH);
     await expect(page.getByRole('heading', { name: 'Starfleet Academy Certificate' })).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
   });
 });

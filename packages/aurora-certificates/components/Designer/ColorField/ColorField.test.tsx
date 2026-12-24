@@ -6,13 +6,27 @@ import ColorField from './ColorField';
 
 describe('ColorField', () => {
   it('has no accessibility violations', async () => {
-    const { container } = render(<ColorField id="color" label="Color" value="#102030" onChange={vi.fn()} />);
+    const { container } = render(
+      <ColorField
+        id="color"
+        label="Color"
+        value="#102030"
+        onChange={vi.fn()}
+      />,
+    );
     expect((await axe(container)).violations).toEqual([]);
   });
 
   it('gives only valid colors, in lowercase, to the form', async () => {
     const onChange = vi.fn();
-    render(<ColorField id="color" label="Color" value="#102030" onChange={onChange} />);
+    render(
+      <ColorField
+        id="color"
+        label="Color"
+        value="#102030"
+        onChange={onChange}
+      />,
+    );
     const text = screen.getByRole('textbox', { name: 'Color' });
     const user = userEvent.setup();
     await user.clear(text);
@@ -22,7 +36,14 @@ describe('ColorField', () => {
 
   it('says when the text is not a color, and keeps the last valid one', async () => {
     const onChange = vi.fn();
-    render(<ColorField id="color" label="Color" value="#102030" onChange={onChange} />);
+    render(
+      <ColorField
+        id="color"
+        label="Color"
+        value="#102030"
+        onChange={onChange}
+      />,
+    );
     const text = screen.getByRole('textbox', { name: 'Color' });
     const user = userEvent.setup();
     await user.clear(text);
@@ -34,7 +55,14 @@ describe('ColorField', () => {
 
   it('changes the color with the color picker', () => {
     const onChange = vi.fn();
-    render(<ColorField id="color" label="Color" value="#102030" onChange={onChange} />);
+    render(
+      <ColorField
+        id="color"
+        label="Color"
+        value="#102030"
+        onChange={onChange}
+      />,
+    );
     const picker = screen.getByLabelText('Color: color picker');
     expect(picker).toHaveValue('#102030');
   });

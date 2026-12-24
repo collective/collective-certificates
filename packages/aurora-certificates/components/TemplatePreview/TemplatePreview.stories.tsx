@@ -2,11 +2,25 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import TemplatePreview from './TemplatePreview';
 import { expect, within } from '../../.storybook/test';
 import type { Blueprint } from '@plone-collective/certificates/blueprint/model';
-import { STORY_BLUEPRINT, STORY_DATA, STORY_BACKGROUND } from '../../.storybook/fixtures';
+import {
+  STORY_BLUEPRINT,
+  STORY_DATA,
+  STORY_BACKGROUND,
+} from '../../.storybook/fixtures';
 
 const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 const meta = {
@@ -38,7 +52,11 @@ export const BrokenBlueprint: Story = {
     blueprint: {
       ...STORY_BLUEPRINT,
       elements: [
-        { ...STORY_BLUEPRINT.elements[0], id: 'broken', type: 'unknown' } as unknown as Blueprint['elements'][number],
+        {
+          ...STORY_BLUEPRINT.elements[0],
+          id: 'broken',
+          type: 'unknown',
+        } as unknown as Blueprint['elements'][number],
       ],
     },
   },

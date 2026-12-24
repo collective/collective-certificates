@@ -21,6 +21,8 @@ describe('PreviewPane', () => {
   it('asks to save first when the template is new', () => {
     render(<PreviewPane templatePath={null} />);
     expect(screen.queryByRole('img')).toBeNull();
-    expect(screen.getByText('Save the template to see the server preview.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Save the template to see the server preview.'),
+    ).toBeInTheDocument();
   });
 });

@@ -107,8 +107,8 @@ export class ApiError extends Error {
 
   /** The problems of a CSV file, as `@create-certificates` lists them. */
   get issues(): BatchIssue[] {
-    const errors = (this.body as { error?: { errors?: unknown } } | null)
-      ?.error?.errors;
+    const errors = (this.body as { error?: { errors?: unknown } } | null)?.error
+      ?.errors;
     return Array.isArray(errors) ? (errors as BatchIssue[]) : [];
   }
 }

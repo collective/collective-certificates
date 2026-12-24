@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { CERTIFICATE_PATH, UNKNOWN_UID } from './support/config';
 import { getItem } from './support/backend';
-import { expectNoAccessibilityViolations } from './support/accessibility';
+import { expectNoAccessibilityViolations, VOLTO_CORE_EXCLUSIONS } from './support/accessibility';
 import { openPage } from './support/navigation';
 
 /**
@@ -43,10 +43,10 @@ test.describe('Verification page', () => {
   test('has no accessibility violations, for a valid and for an unknown certificate', async ({ page }) => {
     await openPage(page, `/verify/${uid}`);
     await expect(page.getByRole('heading', { name: 'This certificate is valid' })).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
 
     await openPage(page, `/verify/${UNKNOWN_UID}`);
     await expect(page.getByText('No certificate with this ID was found.', { exact: true })).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
   });
 });

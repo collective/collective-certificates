@@ -39,8 +39,13 @@ export default function CertificateValues({ values }: CertificateValuesProps) {
       : field.value;
 
   return (
-    <section className="certificate-values" aria-labelledby="certificate-values-title">
-      <h2 id="certificate-values-title">{t('certificates.certificateValues')}</h2>
+    <section
+      className="certificate-values"
+      aria-labelledby="certificate-values-title"
+    >
+      <h2 id="certificate-values-title">
+        {t('certificates.certificateValues')}
+      </h2>
       <table className="certificate-values-table">
         <thead>
           <tr>

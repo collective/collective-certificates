@@ -1,10 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import useCertificateVocabularies, { resetVocabularies } from './useCertificateVocabularies';
+import useCertificateVocabularies, {
+  resetVocabularies,
+} from './useCertificateVocabularies';
 import { STORY_VOCABULARIES } from '../.storybook/fixtures';
 
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -13,7 +18,9 @@ afterEach(() => {
 
 describe('useCertificateVocabularies', () => {
   it('loads the vocabularies once for every component that asks', async () => {
-    const fetchMock = vi.fn(async (..._args: unknown[]) => json(STORY_VOCABULARIES));
+    const fetchMock = vi.fn(async (..._args: unknown[]) =>
+      json(STORY_VOCABULARIES),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const first = renderHook(() => useCertificateVocabularies());
     const second = renderHook(() => useCertificateVocabularies());

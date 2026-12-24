@@ -52,7 +52,10 @@ export default function CertificateCard({
   };
 
   return (
-    <section className="certificate-card" aria-label={t('certificates.certificateCardLabel')}>
+    <section
+      className="certificate-card"
+      aria-label={t('certificates.certificateCardLabel')}
+    >
       <svg
         className="certificate-card-icon"
         width="48"

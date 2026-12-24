@@ -76,6 +76,7 @@
     "asDate": "{{title}} (formatted date)",
     "pageMismatch": "The page is {{pageWidth}}×{{pageHeight}} but the background is {{width}}×{{height}}.",
     "fitPage": "Fit template to background",
+    "stage": "Certificate preview",
     "problems_one": "{{count}} problem",
     "problems_other": "{{count}} problems",
     "serverPreview": "Server preview",

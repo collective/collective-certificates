@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { canvasMeasure, shrinkSize } from '@plone-collective/certificates/blueprint/metrics';
+import {
+  canvasMeasure,
+  shrinkSize,
+} from '@plone-collective/certificates/blueprint/metrics';
 import { nominalSize } from '@plone-collective/certificates/blueprint/svg';
 import { BACKGROUND_ASSET } from '@plone-collective/certificates/blueprint/model';
 import { validate } from '@plone-collective/certificates/blueprint/validate';
@@ -191,10 +194,14 @@ export default function Designer({
     const key = `certificates.${issue.code}`;
     return i18n.exists(key)
       ? t(key, issue.values)
-      : t('certificates.error_schema', { path: issue.path, detail: issue.code });
+      : t('certificates.error_schema', {
+          path: issue.path,
+          detail: issue.code,
+        });
   };
 
-  const problemCount = issues.length + serverErrors.length + (applyFailed ? 1 : 0);
+  const problemCount =
+    issues.length + serverErrors.length + (applyFailed ? 1 : 0);
   return (
     <div className="certificate-designer" data-testid="certificate-designer">
       <Toolbar
@@ -238,9 +245,14 @@ export default function Designer({
           role="alertdialog"
           aria-labelledby="certificate-confirm-text"
         >
-          <p id="certificate-confirm-text">{t('certificates.confirmDiscard')}</p>
+          <p id="certificate-confirm-text">
+            {t('certificates.confirmDiscard')}
+          </p>
           <div className="certificate-confirm-actions">
-            <Button variant="neutral" onPress={() => setConfirmingDiscard(false)}>
+            <Button
+              variant="neutral"
+              onPress={() => setConfirmingDiscard(false)}
+            >
               {t('certificates.keepEditing')}
             </Button>
             <Button variant="destructive" onPress={onCancel}>
@@ -279,7 +291,15 @@ export default function Designer({
           onSelect={(id) => dispatch({ type: 'select', id })}
           onReorder={(id, target) => dispatch({ type: 'reorder', id, target })}
         />
-        <main className="certificate-designer-main">
+        {/* The stage scrolls, so it must be reachable from the keyboard (axe's
+            scrollable-region-focusable). A scrollable region is focusable by
+            design, which the no-noninteractive-tabindex rule does not know. */}
+        {/* eslint-disable jsx-a11y/no-noninteractive-tabindex */}
+        <main
+          className="certificate-designer-main"
+          tabIndex={0}
+          aria-label={t('certificates.stage')}
+        >
           <Stage
             blueprint={blueprint}
             assets={urls}
@@ -300,31 +320,48 @@ export default function Designer({
                 zoom={state.zoom}
                 blueprint={blueprint}
                 snapTolerance={snapTolerance}
-                onMove={(x, y) => dispatch({ type: 'move', id: element.id, x, y })}
-                onResize={(patch) => dispatch({ type: 'update', id: element.id, patch })}
+                onMove={(x, y) =>
+                  dispatch({ type: 'move', id: element.id, x, y })
+                }
+                onResize={(patch) =>
+                  dispatch({ type: 'update', id: element.id, patch })
+                }
                 onGuides={setGuides}
               />
             )}
           />
           {problemCount > 0 && (
-            <section className="certificate-problems" role="alert" aria-labelledby="certificate-problems-title">
+            <section
+              className="certificate-problems"
+              role="alert"
+              aria-labelledby="certificate-problems-title"
+            >
               <h3 id="certificate-problems-title">
                 {t('certificates.problems', { count: problemCount })}
               </h3>
               <ul>
                 {issues.map((issue) => (
-                  <li key={`local${issue.path}${issue.code}`}>{describe(issue)}</li>
+                  <li key={`local${issue.path}${issue.code}`}>
+                    {describe(issue)}
+                  </li>
                 ))}
                 {serverErrors.map((issue) => (
-                  <li key={`server${issue.path}${issue.message}`}>{issue.message}</li>
+                  <li key={`server${issue.path}${issue.message}`}>
+                    {issue.message}
+                  </li>
                 ))}
                 {applyFailed && (
-                  <li>{t('certificates.noPreview', { detail: '@validate-blueprint' })}</li>
+                  <li>
+                    {t('certificates.noPreview', {
+                      detail: '@validate-blueprint',
+                    })}
+                  </li>
                 )}
               </ul>
             </section>
           )}
         </main>
+        {/* eslint-enable jsx-a11y/no-noninteractive-tabindex */}
         <aside className="certificate-designer-side">
           <PropertiesPanel
             element={selected}

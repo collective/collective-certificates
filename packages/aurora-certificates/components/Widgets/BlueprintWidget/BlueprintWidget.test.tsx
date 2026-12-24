@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { createFormStore, FormProvider } from '@plone/helpers';
 import { WidgetContextProvider } from '@plone/cmsui/components/Form/WidgetContext';
@@ -22,9 +28,23 @@ const json = (body: unknown, status = 200) =>
 function stubServer(valid = true) {
   const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
-    if (url.startsWith('/@certificate-vocabularies')) return json(STORY_VOCABULARIES);
+    if (url.startsWith('/@certificate-vocabularies'))
+      return json(STORY_VOCABULARIES);
     if (url.startsWith('/@certificate-blueprint')) {
-      return json(valid ? { valid: true, errors: [] } : { valid: false, errors: [{ element: 'title', path: '/elements/0', message: 'Server says no.' }] });
+      return json(
+        valid
+          ? { valid: true, errors: [] }
+          : {
+              valid: false,
+              errors: [
+                {
+                  element: 'title',
+                  path: '/elements/0',
+                  message: 'Server says no.',
+                },
+              ],
+            },
+      );
     }
     if (url.startsWith('/@search')) return json({ items: [] });
     return json(null, 404);
@@ -41,7 +61,9 @@ function renderWidget({
 } = {}) {
   const form = createFormStore<Record<string, unknown>>({
     initialValues: {
-      background: background ? { download: background, width: 1754, height: 1240 } : null,
+      background: background
+        ? { download: background, width: 1754, height: 1240 }
+        : null,
       sample_data: STORY_DATA,
       date_format: null,
       blueprint: value,
@@ -50,7 +72,12 @@ function renderWidget({
   const utils = render(
     <FormProvider form={form}>
       <WidgetContextProvider mode={mode} path="/news/template">
-        <BlueprintWidget name="blueprint" label="Design" value={value} onChange={onChange} />
+        <BlueprintWidget
+          name="blueprint"
+          label="Design"
+          value={value}
+          onChange={onChange}
+        />
       </WidgetContextProvider>
     </FormProvider>,
   );
@@ -72,14 +99,18 @@ describe('BlueprintWidget', () => {
   it('previews the design and counts its elements', async () => {
     stubServer();
     renderWidget();
-    expect(await screen.findByTestId('certificate-template-preview')).toBeInTheDocument();
+    expect(
+      await screen.findByTestId('certificate-template-preview'),
+    ).toBeInTheDocument();
     expect(screen.getByText('4 elements')).toBeInTheDocument();
   });
 
   it('cannot open the designer without a background', () => {
     stubServer();
     renderWidget({ background: null });
-    expect(screen.getByRole('button', { name: 'Open designer' })).toBeDisabled();
+    expect(
+      screen.getByRole('button', { name: 'Open designer' }),
+    ).toBeDisabled();
     expect(screen.getByText('Upload a background first.')).toBeInTheDocument();
   });
 
@@ -87,11 +118,15 @@ describe('BlueprintWidget', () => {
     const fetchMock = stubServer(true);
     const { onChange } = renderWidget();
     fireEvent.click(screen.getByRole('button', { name: 'Open designer' }));
-    const designer = await screen.findByRole('dialog', { name: 'Certificate designer' });
+    const designer = await screen.findByRole('dialog', {
+      name: 'Certificate designer',
+    });
     fireEvent.click(within(designer).getByRole('button', { name: 'Apply' }));
     await waitFor(() => expect(onChange).toHaveBeenCalledTimes(1));
     expect(onChange.mock.calls[0][0]).toEqual(STORY_BLUEPRINT);
-    const check = fetchMock.mock.calls.find(([url]) => String(url).startsWith('/@certificate-blueprint'));
+    const check = fetchMock.mock.calls.find(([url]) =>
+      String(url).startsWith('/@certificate-blueprint'),
+    );
     expect(check?.[0]).toBe('/@certificate-blueprint/news/template');
   });
 
@@ -99,9 +134,13 @@ describe('BlueprintWidget', () => {
     stubServer(false);
     const { onChange } = renderWidget();
     fireEvent.click(screen.getByRole('button', { name: 'Open designer' }));
-    const designer = await screen.findByRole('dialog', { name: 'Certificate designer' });
+    const designer = await screen.findByRole('dialog', {
+      name: 'Certificate designer',
+    });
     fireEvent.click(within(designer).getByRole('button', { name: 'Apply' }));
-    expect(await within(designer).findByText('Server says no.')).toBeInTheDocument();
+    expect(
+      await within(designer).findByText('Server says no.'),
+    ).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
   });
 
@@ -109,9 +148,15 @@ describe('BlueprintWidget', () => {
     const fetchMock = stubServer(true);
     const { onChange } = renderWidget({ mode: 'add' });
     fireEvent.click(screen.getByRole('button', { name: 'Open designer' }));
-    const designer = await screen.findByRole('dialog', { name: 'Certificate designer' });
+    const designer = await screen.findByRole('dialog', {
+      name: 'Certificate designer',
+    });
     fireEvent.click(within(designer).getByRole('button', { name: 'Apply' }));
     await waitFor(() => expect(onChange).toHaveBeenCalledTimes(1));
-    expect(fetchMock.mock.calls.some(([url]) => String(url).startsWith('/@certificate-blueprint'))).toBe(false);
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).startsWith('/@certificate-blueprint'),
+      ),
+    ).toBe(false);
   });
 });

@@ -12,10 +12,18 @@ afterEach(() => {
 describe('getCertificateVocabularies', () => {
   it('reads the four vocabularies, and gives their terms in one answer', async () => {
     apiRequest
-      .mockResolvedValueOnce({ data: { items: [{ token: 'inter', title: 'Inter', '@id': 'x' }] } })
-      .mockResolvedValueOnce({ data: { items: [{ token: 'full_name', title: 'Full name' }] } })
-      .mockResolvedValueOnce({ data: { items: [{ token: 'full_name', title: 'text' }] } })
-      .mockResolvedValueOnce({ data: { items: [{ token: 'L', title: 'Low' }] } });
+      .mockResolvedValueOnce({
+        data: { items: [{ token: 'inter', title: 'Inter', '@id': 'x' }] },
+      })
+      .mockResolvedValueOnce({
+        data: { items: [{ token: 'full_name', title: 'Full name' }] },
+      })
+      .mockResolvedValueOnce({
+        data: { items: [{ token: 'full_name', title: 'text' }] },
+      })
+      .mockResolvedValueOnce({
+        data: { items: [{ token: 'L', title: 'Low' }] },
+      });
     const client = { config: { apiPath: 'http://backend' } };
     const answer = await getCertificateVocabularies.call(client as never);
     expect(answer.data).toEqual({
@@ -30,6 +38,9 @@ describe('getCertificateVocabularies', () => {
       '/@vocabularies/collective.certificates.FieldKinds',
       '/@vocabularies/collective.certificates.QrErrorCorrection',
     ]);
-    expect(apiRequest.mock.calls[0][2]).toEqual({ config: client.config, params: { b_size: -1 } });
+    expect(apiRequest.mock.calls[0][2]).toEqual({
+      config: client.config,
+      params: { b_size: -1 },
+    });
   });
 });

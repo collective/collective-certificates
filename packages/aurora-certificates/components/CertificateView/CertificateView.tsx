@@ -31,7 +31,9 @@ export interface CertificateViewContentProps {
  * a button to download it, the values printed on it, and the fingerprint
  * of the file.
  */
-export function CertificateViewContent({ content }: CertificateViewContentProps) {
+export function CertificateViewContent({
+  content,
+}: CertificateViewContentProps) {
   const { t } = useTranslation();
   const { fields, fieldKinds } = useCertificateVocabularies();
   const data = content.data ?? {};

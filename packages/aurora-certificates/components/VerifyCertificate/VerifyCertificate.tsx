@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Container } from '@plone/quanta';
 import type { CertificateVerification } from '../../helpers/backend';
@@ -19,12 +18,7 @@ export interface VerifyCertificateProps {
 export default function VerifyCertificate({
   verification,
 }: VerifyCertificateProps) {
-  const { t, i18n } = useTranslation();
-  // The route renders outside the app's page layout, which declares the
-  // language of the document: declare it here.
-  useEffect(() => {
-    document.documentElement.lang = i18n.language || 'en';
-  }, [i18n.language]);
+  const { t } = useTranslation();
 
   if (!verification) {
     return (

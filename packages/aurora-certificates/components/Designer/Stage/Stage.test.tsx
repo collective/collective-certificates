@@ -1,13 +1,33 @@
 import type { ComponentProps } from 'react';
-import type { Element, TextElement } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Element,
+  TextElement,
+} from '@plone-collective/certificates/blueprint/model';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import Stage, { literalBlueprint, stageSvg } from './Stage';
-import { STORY_BACKGROUND, STORY_BLUEPRINT, STORY_DATA } from '../../../.storybook/fixtures';
+import {
+  STORY_BACKGROUND,
+  STORY_BLUEPRINT,
+  STORY_DATA,
+} from '../../../.storybook/fixtures';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 function props(overrides: Partial<ComponentProps<typeof Stage>> = {}) {
   return {
@@ -42,16 +62,24 @@ describe('Stage', () => {
     const onSelect = vi.fn();
     const { container } = render(<Stage {...props({ onSelect })} />);
     const user = userEvent.setup();
-    await user.click(container.querySelector('[data-element="title"]') as HTMLElement);
+    await user.click(
+      container.querySelector('[data-element="title"]') as HTMLElement,
+    );
     expect(onSelect).toHaveBeenLastCalledWith('title');
     await user.click(screen.getByTestId('certificate-stage'));
     expect(onSelect).toHaveBeenLastCalledWith(null);
   });
 
   it('draws the guides of a move', () => {
-    const { container } = render(<Stage {...props({ guides: { vertical: [877], horizontal: [260] } })} />);
-    expect(container.querySelector('.certificate-guide.vertical')).toHaveStyle({ left: `${877 * 0.25}px` });
-    expect(container.querySelector('.certificate-guide.horizontal')).toHaveStyle({ top: `${260 * 0.25}px` });
+    const { container } = render(
+      <Stage {...props({ guides: { vertical: [877], horizontal: [260] } })} />,
+    );
+    expect(container.querySelector('.certificate-guide.vertical')).toHaveStyle({
+      left: `${877 * 0.25}px`,
+    });
+    expect(
+      container.querySelector('.certificate-guide.horizontal'),
+    ).toHaveStyle({ top: `${260 * 0.25}px` });
   });
 
   it('shows the placeholders as written when the sample is hidden', () => {
@@ -64,7 +92,10 @@ describe('Stage', () => {
       '<text data-element="a">x</text><svg data-element="b"></svg>',
     );
     const literal = literalBlueprint(STORY_BLUEPRINT);
-    expect((literal.elements.find((element) => element.id === 'name') as TextElement).content).toContain('{\u200b{');
+    expect(
+      (literal.elements.find((element) => element.id === 'name') as TextElement)
+        .content,
+    ).toContain('{\u200b{');
   });
 
   it('says when the blueprint cannot be drawn', () => {
@@ -73,11 +104,18 @@ describe('Stage', () => {
         {...props({
           blueprint: {
             ...STORY_BLUEPRINT,
-            elements: [{ ...STORY_BLUEPRINT.elements[0], type: 'unknown' } as unknown as Element],
+            elements: [
+              {
+                ...STORY_BLUEPRINT.elements[0],
+                type: 'unknown',
+              } as unknown as Element,
+            ],
           },
         })}
       />,
     );
-    expect(screen.getByRole('alert')).toHaveTextContent('The preview cannot be drawn');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'The preview cannot be drawn',
+    );
   });
 });

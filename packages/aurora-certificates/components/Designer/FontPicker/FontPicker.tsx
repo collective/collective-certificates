@@ -10,7 +10,12 @@ export interface FontPickerProps {
 }
 
 /** Choose a font; each family is shown in itself. */
-export default function FontPicker({ id, value, fonts, onChange }: FontPickerProps) {
+export default function FontPicker({
+  id,
+  value,
+  fonts,
+  onChange,
+}: FontPickerProps) {
   const { t } = useTranslation();
   // A font that is no longer available stays selectable, so it shows.
   const options = fonts.some((font) => font.token === value)
@@ -29,7 +34,10 @@ export default function FontPicker({ id, value, fonts, onChange }: FontPickerPro
     >
       {(item) => (
         <SelectItem id={item.value} textValue={item.label}>
-          <span className="certificate-font-option" style={{ fontFamily: `"${item.value}"` }}>
+          <span
+            className="certificate-font-option"
+            style={{ fontFamily: `"${item.value}"` }}
+          >
             {item.label}
           </span>
         </SelectItem>

@@ -32,7 +32,13 @@ describe('FieldPicker', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: /Insert field/ }));
     const listbox = await screen.findByRole('listbox');
-    expect(within(listbox).getByRole('option', { name: 'Event start date (formatted date)' })).toBeInTheDocument();
-    expect(within(listbox).getAllByRole('option').length).toBe(STORY_FIELDS.length + 2);
+    expect(
+      within(listbox).getByRole('option', {
+        name: 'Event start date (formatted date)',
+      }),
+    ).toBeInTheDocument();
+    expect(within(listbox).getAllByRole('option').length).toBe(
+      STORY_FIELDS.length + 2,
+    );
   });
 });

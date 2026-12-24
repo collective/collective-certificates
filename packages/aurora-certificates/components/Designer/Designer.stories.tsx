@@ -12,7 +12,20 @@ import {
   STORY_LEVELS,
 } from '../../.storybook/fixtures';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 const meta = {
   title: 'Certificates/Designer/Designer',
@@ -59,7 +72,9 @@ export const Default: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /Text name/ }));
-    await expect(canvas.getByRole('heading', { name: 'Properties — Text' })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('heading', { name: 'Properties — Text' }),
+    ).toBeInTheDocument();
   },
 };
 
@@ -72,6 +87,8 @@ export const Problems: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('alert')).toHaveTextContent('does not fit on the page');
+    await expect(canvas.getByRole('alert')).toHaveTextContent(
+      'does not fit on the page',
+    );
   },
 };

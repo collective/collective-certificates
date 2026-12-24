@@ -3,13 +3,25 @@ import { imageSource, templateImages } from './image';
 
 describe('imageSource', () => {
   it('draws an uploaded image as a data URL, with no size', () => {
-    expect(imageSource({ data: 'AAAA', encoding: 'base64', 'content-type': 'image/png' })).toEqual({
+    expect(
+      imageSource({
+        data: 'AAAA',
+        encoding: 'base64',
+        'content-type': 'image/png',
+      }),
+    ).toEqual({
       url: 'data:image/png;base64,AAAA',
     });
   });
 
   it('draws a stored image from its download, with its size', () => {
-    expect(imageSource({ download: '/news/bg/@@download/file', width: 10, height: 20 })).toEqual({
+    expect(
+      imageSource({
+        download: '/news/bg/@@download/file',
+        width: 10,
+        height: 20,
+      }),
+    ).toEqual({
       url: '/news/bg/@@download/file',
       width: 10,
       height: 20,
@@ -26,7 +38,12 @@ describe('templateImages', () => {
   it('keeps the Image items, with their ids and addresses', () => {
     expect(
       templateImages([
-        { '@id': '/news/template/signature/', '@type': 'Image', id: 'signature', title: 'Signature' },
+        {
+          '@id': '/news/template/signature/',
+          '@type': 'Image',
+          id: 'signature',
+          title: 'Signature',
+        },
         { '@id': '/news/template/notes', '@type': 'Document', id: 'notes' },
         { '@id': '/news/template/logo', '@type': 'Image' },
       ]),

@@ -20,70 +20,124 @@ afterEach(() => {
 
 describe('CertificateTemplateView', () => {
   it('has no accessibility violations for an editor', async () => {
-    const { container } = render(<CertificateTemplateViewContent content={STORY_TEMPLATE} />);
+    const { container } = render(
+      <CertificateTemplateViewContent content={STORY_TEMPLATE} />,
+    );
     expect((await axe(container)).violations).toEqual([]);
   });
 
   it('draws the template and lists its images with their ids', () => {
     render(<CertificateTemplateViewContent content={STORY_TEMPLATE} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Participation template' })).toBeInTheDocument();
-    expect(screen.getByTestId('certificate-template-preview').querySelector('svg')).not.toBeNull();
-    expect(screen.getByRole('link', { name: 'Signature' })).toHaveAttribute('href', '/news/template/signature');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Participation template' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId('certificate-template-preview').querySelector('svg'),
+    ).not.toBeNull();
+    expect(screen.getByRole('link', { name: 'Signature' })).toHaveAttribute(
+      'href',
+      '/news/template/signature',
+    );
     expect(screen.getByText('signature')).toBeInTheDocument();
   });
 
   it('offers the CSV tools only to those who can edit the template', () => {
-    const { rerender } = render(<CertificateTemplateViewContent content={STORY_TEMPLATE} />);
-    expect(screen.getByRole('button', { name: 'Download CSV template' })).toBeInTheDocument();
+    const { rerender } = render(
+      <CertificateTemplateViewContent content={STORY_TEMPLATE} />,
+    );
+    expect(
+      screen.getByRole('button', { name: 'Download CSV template' }),
+    ).toBeInTheDocument();
     rerender(
       <CertificateTemplateViewContent
-        content={{ ...STORY_TEMPLATE, '@components': { actions: { object: [] } } }}
+        content={{
+          ...STORY_TEMPLATE,
+          '@components': { actions: { object: [] } },
+        }}
       />,
     );
-    expect(screen.queryByRole('button', { name: 'Download CSV template' })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: 'Download CSV template' }),
+    ).toBeNull();
   });
 
   it('says when the template has no design yet', () => {
-    render(<CertificateTemplateViewContent content={{ ...STORY_TEMPLATE, blueprint: null }} />);
-    expect(screen.getByText('This template has no design yet.')).toBeInTheDocument();
+    render(
+      <CertificateTemplateViewContent
+        content={{ ...STORY_TEMPLATE, blueprint: null }}
+      />,
+    );
+    expect(
+      screen.getByText('This template has no design yet.'),
+    ).toBeInTheDocument();
   });
 
   it('downloads the CSV template of the certificates', async () => {
-    const fetchMock = vi.fn(async (..._args: unknown[]) => json({ filename: 'template.csv', csv: 'full_name\n' }));
+    const fetchMock = vi.fn(async (..._args: unknown[]) =>
+      json({ filename: 'template.csv', csv: 'full_name\n' }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const createObjectURL = vi.fn(() => 'blob:csv');
     const revokeObjectURL = vi.fn();
-    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL }));
+    vi.stubGlobal(
+      'URL',
+      Object.assign(URL, { createObjectURL, revokeObjectURL }),
+    );
     render(<CertificateTemplateViewContent content={STORY_TEMPLATE} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Download CSV template' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Download CSV template' }),
+    );
     await waitFor(() => expect(createObjectURL).toHaveBeenCalled());
     expect(fetchMock.mock.calls[0][0]).toBe('/@certificate-csv/news/template');
   });
 
   it('says when the CSV template cannot be downloaded', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (..._args: unknown[]) => json(null, 500)));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (..._args: unknown[]) => json(null, 500)),
+    );
     render(<CertificateTemplateViewContent content={STORY_TEMPLATE} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Download CSV template' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('The CSV template could not be downloaded.');
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Download CSV template' }),
+    );
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'The CSV template could not be downloaded.',
+    );
   });
 
   it('creates the certificates of a CSV file and lists them', async () => {
     const fetchMock = vi.fn(async (..._args: unknown[]) =>
-      json({ items: [{ '@id': '/news/certificates/picard', title: 'Patrick Stewart' }], items_total: 1 }),
+      json({
+        items: [
+          { '@id': '/news/certificates/picard', title: 'Patrick Stewart' },
+        ],
+        items_total: 1,
+      }),
     );
     vi.stubGlobal('fetch', fetchMock);
-    const { container } = render(<CertificateTemplateViewContent content={STORY_TEMPLATE} />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
-    const file = new File(['full_name\nPatrick Stewart\n'], 'people.csv', { type: 'text/csv' });
-    fireEvent.change(input, { target: { files: [file] } });
-    expect(await screen.findByText('1 certificate was created.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Patrick Stewart' })).toHaveAttribute(
-      'href',
-      '/news/certificates/picard',
+    const { container } = render(
+      <CertificateTemplateViewContent content={STORY_TEMPLATE} />,
     );
+    const input = container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    const file = new File(['full_name\nPatrick Stewart\n'], 'people.csv', {
+      type: 'text/csv',
+    });
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(
+      await screen.findByText('1 certificate was created.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Patrick Stewart' }),
+    ).toHaveAttribute('href', '/news/certificates/picard');
     expect(fetchMock.mock.calls[0][0]).toBe('/@certificate-csv/news/template');
-    const init = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1];
-    expect(JSON.parse(String(init.body))).toEqual({ csv: 'full_name\nPatrick Stewart\n' });
+    const init = (
+      fetchMock.mock.calls[0] as unknown as [string, RequestInit]
+    )[1];
+    expect(JSON.parse(String(init.body))).toEqual({
+      csv: 'full_name\nPatrick Stewart\n',
+    });
   });
 
   it('lists the problems of a CSV file that was rejected, row by row', async () => {
@@ -104,9 +158,15 @@ describe('CertificateTemplateView', () => {
         ),
       ),
     );
-    const { container } = render(<CertificateTemplateViewContent content={STORY_TEMPLATE} />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
-    fireEvent.change(input, { target: { files: [new File(['x'], 'bad.csv')] } });
+    const { container } = render(
+      <CertificateTemplateViewContent content={STORY_TEMPLATE} />,
+    );
+    const input = container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    fireEvent.change(input, {
+      target: { files: [new File(['x'], 'bad.csv')] },
+    });
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent('No certificates were created.');
     expect(alert).toHaveTextContent('Line 2, full_name: The name is empty.');

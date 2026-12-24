@@ -24,7 +24,12 @@ type Story = StoryObj<typeof meta>;
 export const Valid: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('heading', { level: 1, name: 'This certificate is valid' })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('heading', {
+        level: 1,
+        name: 'This certificate is valid',
+      }),
+    ).toBeInTheDocument();
   },
 };
 
@@ -32,6 +37,8 @@ export const NotFound: Story = {
   args: { verification: null },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('status')).toHaveTextContent('No certificate with this ID was found.');
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      'No certificate with this ID was found.',
+    );
   },
 };

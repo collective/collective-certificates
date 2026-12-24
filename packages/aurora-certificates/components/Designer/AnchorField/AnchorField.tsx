@@ -1,8 +1,20 @@
 import { useTranslation } from 'react-i18next';
 import { AligncenterIcon, AlignleftIcon, AlignrightIcon } from '@plone/icons';
-import { Label, Select, SelectItem, ToggleButton, ToggleButtonGroup } from '@plone/quanta';
-import { ANCHORS, BASELINES } from '@plone-collective/certificates/blueprint/model';
-import type { Anchor, Baseline } from '@plone-collective/certificates/blueprint/model';
+import {
+  Label,
+  Select,
+  SelectItem,
+  ToggleButton,
+  ToggleButtonGroup,
+} from '@plone/quanta';
+import {
+  ANCHORS,
+  BASELINES,
+} from '@plone-collective/certificates/blueprint/model';
+import type {
+  Anchor,
+  Baseline,
+} from '@plone-collective/certificates/blueprint/model';
 
 export interface AnchorFieldProps {
   id: string;
@@ -18,7 +30,12 @@ const ANCHOR_ICONS = {
 };
 
 /** Where a text sits relative to its point: horizontally and vertically. */
-export default function AnchorField({ id, anchor, baseline, onChange }: AnchorFieldProps) {
+export default function AnchorField({
+  id,
+  anchor,
+  baseline,
+  onChange,
+}: AnchorFieldProps) {
   const { t } = useTranslation();
   const anchorLabel = t('certificates.anchor');
   return (
@@ -32,12 +49,15 @@ export default function AnchorField({ id, anchor, baseline, onChange }: AnchorFi
           selectedKeys={[anchor]}
           onSelectionChange={(keys) => {
             const [next] = [...keys];
-            if (next !== undefined) onChange({ anchor: String(next) as Anchor });
+            if (next !== undefined)
+              onChange({ anchor: String(next) as Anchor });
           }}
         >
           {ANCHORS.map((value) => {
             const Icon = ANCHOR_ICONS[value];
-            const name = t(`certificates.anchor${value[0].toUpperCase()}${value.slice(1)}`);
+            const name = t(
+              `certificates.anchor${value[0].toUpperCase()}${value.slice(1)}`,
+            );
             return (
               <ToggleButton key={value} id={value} aria-label={name}>
                 <Icon aria-hidden />
@@ -53,7 +73,9 @@ export default function AnchorField({ id, anchor, baseline, onChange }: AnchorFi
         selectedKey={baseline}
         items={BASELINES.map((value) => ({
           value,
-          label: t(`certificates.baseline${value[0].toUpperCase()}${value.slice(1)}`),
+          label: t(
+            `certificates.baseline${value[0].toUpperCase()}${value.slice(1)}`,
+          ),
         }))}
         onSelectionChange={(key) => {
           if (key !== null) onChange({ baseline: String(key) as Baseline });

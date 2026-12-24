@@ -19,7 +19,14 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ position: 'relative', width: 1754 * 0.25, height: 1240 * 0.25, background: '#fff' }}>
+      <div
+        style={{
+          position: 'relative',
+          width: 1754 * 0.25,
+          height: 1240 * 0.25,
+          background: '#fff',
+        }}
+      >
         <Story />
       </div>
     ),

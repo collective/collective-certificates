@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { CERTIFICATE_PATH } from './support/config';
 import { uidOf } from './support/backend';
 import { loginAs } from './support/auth';
-import { expectNoAccessibilityViolations } from './support/accessibility';
+import { expectNoAccessibilityViolations, VOLTO_CORE_EXCLUSIONS } from './support/accessibility';
 import { openPage } from './support/navigation';
 
 /**
@@ -48,6 +48,6 @@ test.describe('Certificate view', () => {
   test('has no accessibility violations', async ({ page }) => {
     await openPage(page, CERTIFICATE_PATH);
     await expect(page.getByRole('heading', { name: 'Test event — Jean-Luc Picard' })).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
   });
 });

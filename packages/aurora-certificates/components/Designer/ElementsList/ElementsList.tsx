@@ -71,7 +71,10 @@ export default function ElementsList({
                 textValue={element.id}
                 className={element.id === selection ? 'selected' : undefined}
               >
-                <span data-element={element.id} className="certificate-element-row">
+                <span
+                  data-element={element.id}
+                  className="certificate-element-row"
+                >
                   <button
                     type="button"
                     className="certificate-element-select"
@@ -89,16 +92,22 @@ export default function ElementsList({
                       size="S"
                       aria-label={t('certificates.moveUp', { id: element.id })}
                       isDisabled={index === 0}
-                      onPress={() => onReorder(element.id, elements[index - 1].id)}
+                      onPress={() =>
+                        onReorder(element.id, elements[index - 1].id)
+                      }
                     >
                       <ArrowupIcon aria-hidden />
                     </Button>
                     <Button
                       variant="icon"
                       size="S"
-                      aria-label={t('certificates.moveDown', { id: element.id })}
+                      aria-label={t('certificates.moveDown', {
+                        id: element.id,
+                      })}
                       isDisabled={index === elements.length - 1}
-                      onPress={() => onReorder(element.id, elements[index + 1].id)}
+                      onPress={() =>
+                        onReorder(element.id, elements[index + 1].id)
+                      }
                     >
                       <ArrowdownIcon aria-hidden />
                     </Button>

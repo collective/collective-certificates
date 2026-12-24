@@ -3,9 +3,26 @@ import type { Blueprint } from '@plone-collective/certificates/blueprint/model';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import TemplatePreview from './TemplatePreview';
-import { STORY_BACKGROUND, STORY_BLUEPRINT, STORY_DATA } from '../../.storybook/fixtures';
+import {
+  STORY_BACKGROUND,
+  STORY_BLUEPRINT,
+  STORY_DATA,
+} from '../../.storybook/fixtures';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 const props = {
   blueprint: STORY_BLUEPRINT,
@@ -37,10 +54,17 @@ describe('TemplatePreview', () => {
         {...props}
         blueprint={{
           ...STORY_BLUEPRINT,
-          elements: [{ ...STORY_BLUEPRINT.elements[0], type: 'unknown' } as unknown as Blueprint['elements'][number]],
+          elements: [
+            {
+              ...STORY_BLUEPRINT.elements[0],
+              type: 'unknown',
+            } as unknown as Blueprint['elements'][number],
+          ],
         }}
       />,
     );
-    expect(screen.getByRole('alert')).toHaveTextContent(/The preview cannot be drawn/);
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      /The preview cannot be drawn/,
+    );
   });
 });

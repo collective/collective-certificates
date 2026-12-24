@@ -36,7 +36,9 @@ export const WithFile: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('link', { name: 'Download certificate' })).toHaveAttribute('download', 'certificate.pdf');
+    await expect(
+      canvas.getByRole('link', { name: 'Download certificate' }),
+    ).toHaveAttribute('download', 'certificate.pdf');
   },
 };
 
@@ -44,6 +46,8 @@ export const WithoutFile: Story = {
   args: { file: null, downloadUrl: '' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('The file of this certificate is not available.')).toBeInTheDocument();
+    await expect(
+      canvas.getByText('The file of this certificate is not available.'),
+    ).toBeInTheDocument();
   },
 };

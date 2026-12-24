@@ -19,7 +19,12 @@ function FormStory({ value, onChange }: Args) {
     <FormProvider form={form}>
       <WidgetContextProvider mode="edit" path="/news/template">
         <div style={{ width: 640 }}>
-          <SampleDataWidget name="sample_data" label="Sample data" value={value} onChange={onChange} />
+          <SampleDataWidget
+            name="sample_data"
+            label="Sample data"
+            value={value}
+            onChange={onChange}
+          />
         </div>
       </WidgetContextProvider>
     </FormProvider>
@@ -50,7 +55,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('cell', { name: 'Patrick Stewart' })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('cell', { name: 'Patrick Stewart' }),
+    ).toBeInTheDocument();
     await expect(canvas.queryByText('Certificate ID')).toBeNull();
   },
 };
@@ -59,7 +66,11 @@ export const Editing: Story = {
   args: { value: STORY_DATA },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Edit sample data' }));
-    await expect(within(document.body).getByRole('textbox', { name: 'Full name' })).toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Edit sample data' }),
+    );
+    await expect(
+      within(document.body).getByRole('textbox', { name: 'Full name' }),
+    ).toBeInTheDocument();
   },
 };

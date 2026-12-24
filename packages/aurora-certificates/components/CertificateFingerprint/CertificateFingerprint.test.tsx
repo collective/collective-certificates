@@ -17,8 +17,12 @@ describe('CertificateFingerprint', () => {
 
   it('shows the hash and what to compare it with', () => {
     render(<CertificateFingerprint hash={HASH} />);
-    expect(screen.getByTestId('certificate-fingerprint')).toHaveTextContent(HASH);
-    expect(screen.getByText(/has not been changed since it was issued/)).toBeInTheDocument();
+    expect(screen.getByTestId('certificate-fingerprint')).toHaveTextContent(
+      HASH,
+    );
+    expect(
+      screen.getByText(/has not been changed since it was issued/),
+    ).toBeInTheDocument();
   });
 
   it('copies the hash to the clipboard and says so', async () => {
@@ -27,7 +31,9 @@ describe('CertificateFingerprint', () => {
     render(<CertificateFingerprint hash={HASH} />);
     fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument(),
+      expect(
+        screen.getByRole('button', { name: 'Copied' }),
+      ).toBeInTheDocument(),
     );
     expect(writeText).toHaveBeenCalledWith(HASH);
   });

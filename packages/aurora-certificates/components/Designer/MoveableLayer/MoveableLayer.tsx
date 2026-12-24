@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Moveable from 'react-moveable';
 import { snap, toPage } from '../../../helpers/snapping';
-import type { Blueprint, Element } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  Element,
+} from '@plone-collective/certificates/blueprint/model';
 import type { Box, Guides } from '../../../helpers/snapping';
 
 /** Smallest selection box drawn, in screen pixels (text at its point). */

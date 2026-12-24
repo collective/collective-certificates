@@ -18,7 +18,10 @@ export default function PreviewPane({
   const { t } = useTranslation();
   const title = t('certificates.serverPreview');
   return (
-    <section className="certificate-preview" aria-labelledby="certificate-preview-title">
+    <section
+      className="certificate-preview"
+      aria-labelledby="certificate-preview-title"
+    >
       <h3 id="certificate-preview-title">{title}</h3>
       {templatePath ? (
         <>

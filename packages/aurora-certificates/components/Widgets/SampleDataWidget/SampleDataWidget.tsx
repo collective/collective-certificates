@@ -17,7 +17,10 @@ import useCertificateVocabularies from '../../../hooks/useCertificateVocabularie
 
 import '../../../styles/cmsui.css';
 
-export type SampleDataWidgetProps = FormWidgetProps<Record<string, string> | null>;
+export type SampleDataWidgetProps = FormWidgetProps<Record<
+  string,
+  string
+> | null>;
 
 /**
  * The values the dialog submitted, as the field stores them: strings only,
@@ -69,7 +72,9 @@ export function SampleDataWidget({
 
   return (
     <div
-      className={['certificate-sample-data', className].filter(Boolean).join(' ')}
+      className={['certificate-sample-data', className]
+        .filter(Boolean)
+        .join(' ')}
       role="group"
       aria-labelledby={`${id}-label`}
     >
@@ -88,7 +93,10 @@ export function SampleDataWidget({
         </Button>
       </div>
       {description && <Description>{description}</Description>}
-      <table className="certificate-sample-data-table" data-testid="sample-data-table">
+      <table
+        className="certificate-sample-data-table"
+        data-testid="sample-data-table"
+      >
         <thead>
           <tr>
             <th scope="col">{t('certificates.sampleField')}</th>
@@ -121,7 +129,10 @@ export function SampleDataWidget({
           if (!isOpen) setEditing(false);
         }}
       >
-        <Dialog aria-label={editLabel} className="certificate-sample-data-dialog">
+        <Dialog
+          aria-label={editLabel}
+          className="certificate-sample-data-dialog"
+        >
           <SampleDataForm
             fields={fields}
             kinds={fieldKinds}
@@ -172,7 +183,9 @@ function SampleDataForm({
       onSubmit={submit}
       aria-label={t('certificates.sampleData')}
     >
-      <h2 className="certificate-sample-data-title">{t('certificates.sampleData')}</h2>
+      <h2 className="certificate-sample-data-title">
+        {t('certificates.sampleData')}
+      </h2>
       {fields.map(({ token, title }) =>
         kinds[token] === 'date' ? (
           <div className="certificate-sample-data-date" key={token}>

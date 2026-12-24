@@ -80,8 +80,7 @@ export function CertificateTemplateViewContent({
   const fileInput = useRef<HTMLInputElement>(null);
   // The sample id and verification URL of the preview: the site is the one
   // the browser shows.
-  const siteUrl =
-    typeof window === 'undefined' ? '' : window.location.origin;
+  const siteUrl = typeof window === 'undefined' ? '' : window.location.origin;
   const background = imageSource(content.background);
   const images = useMemo(() => templateImages(content.items), [content.items]);
   const backgroundUrl = background?.url;
@@ -204,7 +203,10 @@ export function CertificateTemplateViewContent({
   };
 
   return (
-    <Container width="default" className="view-wrapper certificate-template-view">
+    <Container
+      width="default"
+      className="view-wrapper certificate-template-view"
+    >
       <DocumentTitle>{content.title}</DocumentTitle>
       {content.description && (
         <p className="documentDescription">{content.description}</p>

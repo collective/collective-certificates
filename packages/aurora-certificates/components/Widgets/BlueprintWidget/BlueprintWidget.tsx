@@ -12,7 +12,10 @@ import {
 } from '@plone/quanta';
 import { useWidgetContext } from '@plone/cmsui/components/Form/WidgetContext';
 import type { FormWidgetProps } from '@plone/types';
-import { BACKGROUND_ASSET, emptyBlueprint } from '@plone-collective/certificates/blueprint/model';
+import {
+  BACKGROUND_ASSET,
+  emptyBlueprint,
+} from '@plone-collective/certificates/blueprint/model';
 import { datePattern } from '@plone-collective/certificates/blueprint/dateFormats';
 import { validate } from '@plone-collective/certificates/blueprint/validate';
 import type { Blueprint } from '@plone-collective/certificates/blueprint/model';
@@ -64,7 +67,9 @@ export function BlueprintWidget({
   const { t, i18n } = useTranslation();
   const { mode, path } = useWidgetContext();
   const background = imageSource(useFieldValue<ImageValue>('background'));
-  const sampleData = useFieldValue<Record<string, unknown> | null>('sample_data');
+  const sampleData = useFieldValue<Record<string, unknown> | null>(
+    'sample_data',
+  );
   const dateFormatValue = useFieldValue<string | null>('date_format');
   const vocabularies = useCertificateVocabularies();
   const [open, setOpen] = useState(false);
@@ -199,7 +204,10 @@ export function BlueprintWidget({
         isKeyboardDismissDisabled
         className="certificate-designer-modal"
       >
-        <Dialog aria-label={t('certificates.designer')} className="certificate-designer-dialog">
+        <Dialog
+          aria-label={t('certificates.designer')}
+          className="certificate-designer-dialog"
+        >
           <Designer
             blueprint={blueprint}
             templatePath={templatePath}

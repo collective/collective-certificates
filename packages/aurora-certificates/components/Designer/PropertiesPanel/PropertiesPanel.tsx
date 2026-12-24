@@ -55,7 +55,14 @@ interface NumberInputProps {
 }
 
 /** An integer field; empty clears an optional value. */
-function IntegerField({ id, label, value, min, onChange, optional = false }: NumberInputProps) {
+function IntegerField({
+  id,
+  label,
+  value,
+  min,
+  onChange,
+  optional = false,
+}: NumberInputProps) {
   return (
     <NumberField
       id={id}
@@ -84,13 +91,18 @@ interface ContentFieldProps {
 }
 
 /** The content textarea; the field picker inserts at the cursor. */
-function ContentField({ id, value, fields, kinds, onChange }: ContentFieldProps) {
+function ContentField({
+  id,
+  value,
+  fields,
+  kinds,
+  onChange,
+}: ContentFieldProps) {
   const { t } = useTranslation();
   // The wrapper finds the textarea, which the Quanta field doesn't expose.
   const wrapper = useRef<HTMLDivElement>(null);
   const caret = useRef<number | null>(null);
-  const textarea = () =>
-    wrapper.current?.querySelector('textarea') ?? null;
+  const textarea = () => wrapper.current?.querySelector('textarea') ?? null;
   useEffect(() => {
     const node = textarea();
     if (caret.current !== null && node) {
@@ -154,12 +166,17 @@ function IdField({
       isInvalid={Boolean(problem)}
       errorMessage={
         problem
-          ? t(problem === 'invalid' ? 'certificates.idInvalid' : 'certificates.idTaken')
+          ? t(
+              problem === 'invalid'
+                ? 'certificates.idInvalid'
+                : 'certificates.idTaken',
+            )
           : undefined
       }
       onChange={(raw) => {
         setText(raw);
-        if (raw !== element.id && !idProblem(blueprint, raw, element.id)) onRename(raw);
+        if (raw !== element.id && !idProblem(blueprint, raw, element.id))
+          onRename(raw);
       }}
     />
   );
@@ -225,7 +242,9 @@ function TextProperties({
         id="certificate-property-shrink"
         isDisabled={element.max_width === undefined}
         isSelected={element.fit === 'shrink'}
-        onChange={(checked) => onChange({ fit: checked ? 'shrink' : undefined })}
+        onChange={(checked) =>
+          onChange({ fit: checked ? 'shrink' : undefined })
+        }
       >
         {t('certificates.shrink')}
       </Checkbox>
@@ -260,10 +279,15 @@ function ImageProperties({
       <Select
         id="certificate-property-asset"
         label={t('certificates.asset')}
-        description={assets.length < 2 ? t('certificates.addImagesHint') : undefined}
+        description={
+          assets.length < 2 ? t('certificates.addImagesHint') : undefined
+        }
         isRequired
         selectedKey={element.asset}
-        items={options.map((option) => ({ value: option.value, label: option.label }))}
+        items={options.map((option) => ({
+          value: option.value,
+          label: option.label,
+        }))}
         onSelectionChange={(key) => {
           if (key !== null) onChange({ asset: String(key) });
         }}
@@ -347,7 +371,10 @@ function QrProperties({
         label={t('certificates.errorCorrection')}
         isRequired
         selectedKey={element.ec}
-        items={levels.map((level) => ({ value: level.token, label: level.title }))}
+        items={levels.map((level) => ({
+          value: level.token,
+          label: level.title,
+        }))}
         onSelectionChange={(key) => {
           if (key !== null) onChange({ ec: String(key) as ErrorCorrection });
         }}
@@ -392,7 +419,10 @@ export default function PropertiesPanel({
 }: PropertiesPanelProps) {
   const { t } = useTranslation();
   return (
-    <section className="certificate-properties" aria-labelledby="certificate-properties-title">
+    <section
+      className="certificate-properties"
+      aria-labelledby="certificate-properties-title"
+    >
       <header className="certificate-properties-header">
         <h2 id="certificate-properties-title">
           {t('certificates.properties')}
@@ -400,10 +430,16 @@ export default function PropertiesPanel({
         </h2>
       </header>
       {!element ? (
-        <p className="certificate-properties-empty">{t('certificates.selectElement')}</p>
+        <p className="certificate-properties-empty">
+          {t('certificates.selectElement')}
+        </p>
       ) : (
         <div className="certificate-properties-fields">
-          <IdField element={element} blueprint={blueprint} onRename={onRename} />
+          <IdField
+            element={element}
+            blueprint={blueprint}
+            onRename={onRename}
+          />
           <IntegerField
             id="certificate-property-x"
             label={t('certificates.x')}

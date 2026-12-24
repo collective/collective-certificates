@@ -1,7 +1,10 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { blueprintToSvg } from '@plone-collective/certificates/blueprint/svg';
-import type { Blueprint, FieldData } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  FieldData,
+} from '@plone-collective/certificates/blueprint/model';
 import useFontFaces from '../../hooks/useFontFaces';
 import { stageSvg } from '../Designer/Stage/Stage';
 
