@@ -1,0 +1,1 @@
+Excluded the react-select placeholder from the accessibility checks of the Designer's FieldPicker and PropertiesPanel stories, where Volto's placeholder colour is below the contrast ratio, and kept the Volto Storybook in the Aurora one's `volto` folder so the Aurora Storybook's reference to it loads. @ericof
