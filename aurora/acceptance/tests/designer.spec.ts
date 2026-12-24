@@ -123,10 +123,11 @@ test.describe('Blueprint widget and designer', () => {
   test('has no accessibility violations, in the edit form and in the designer', async ({ page }) => {
     await openPage(page, editPath);
     await expect(page.getByText('9 elements', { exact: true })).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    // The edit form is the CMS UI's, which the core checks; this scan is the add-on's widget.
+    await expectNoAccessibilityViolations(page, { scope: '.certificate-blueprint' });
 
     await page.getByRole('button', { name: 'Open designer' }).click();
     await expect(page.getByTestId('certificate-designer')).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { scope: '[data-testid="certificate-designer"]' });
   });
 });

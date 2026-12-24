@@ -4,20 +4,41 @@ import { expect, type Page } from '@playwright/test';
 /** The WCAG levels the acceptance tests check: A and AA, WCAG 2.0 and 2.1. */
 export const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
+/** The options of an accessibility check. */
+export interface AccessibilityOptions {
+  /** A CSS selector to check instead of the whole page. */
+  scope?: string;
+  /**
+   * CSS selectors to leave out of the check. Only for code that is not this
+   * project's, such as the core of Plone Aurora: each one is listed in the
+   * project's notes so that it can be raised upstream.
+   */
+  exclude?: string[];
+}
+
 /**
  * Asserts that the page has no accessibility violation of the WCAG levels
- * in `WCAG_TAGS`, as axe-core finds them in the page as it is now.
+ * in `WCAG_TAGS`, as axe-core finds them in the page as it is now. A failure
+ * names each rule with the first selectors it found.
  *
  * @param page - the page to check
- * @param scope - a CSS selector to check instead of the whole page
+ * @param options - a scope, or the options above
  */
-export async function expectNoAccessibilityViolations(page: Page, scope?: string): Promise<void> {
+export async function expectNoAccessibilityViolations(
+  page: Page,
+  options: string | AccessibilityOptions = {},
+): Promise<void> {
+  const { scope, exclude = [] } = typeof options === 'string' ? { scope: options } : options;
   let builder = new AxeBuilder({ page }).withTags(WCAG_TAGS);
   if (scope) builder = builder.include(scope);
+  for (const selector of exclude) builder = builder.exclude(selector);
   const results = await builder.analyze();
-  const violations = results.violations.map(
-    (violation) =>
-      `${violation.id} (${violation.impact}): ${violation.nodes.length} node(s), ${violation.help}`,
-  );
+  const violations = results.violations.map((violation) => {
+    const nodes = violation.nodes
+      .slice(0, 5)
+      .map((node) => node.target.join(' '))
+      .join(' | ');
+    return `${violation.id} (${violation.impact}): ${violation.nodes.length} node(s) ${nodes}`;
+  });
   expect(violations, 'axe violations').toEqual([]);
 }

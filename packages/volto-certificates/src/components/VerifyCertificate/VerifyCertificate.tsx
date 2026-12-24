@@ -40,6 +40,13 @@ export default function VerifyCertificate({ match }: VerifyCertificateProps) {
 
   const result = loadedUid === uid ? verification.result : null;
   const failed = !result && verification.error !== null;
+  // Volto's page title is the site's; this page names itself.
+  const pageTitle = intl.formatMessage(
+    result ? messages.verifyValid : messages.verifyTitle,
+  );
+  useEffect(() => {
+    document.title = pageTitle;
+  }, [pageTitle]);
 
   if (!result) {
     return (

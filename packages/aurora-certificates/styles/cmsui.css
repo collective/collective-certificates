@@ -90,3 +90,16 @@
   margin: 0;
   color: var(--quanta-candy);
 }
+
+/*
+ * The dialog of a sample date sits on the page's white: its labels and text
+ * use the dark text color, not the dimmed color of the page's forms.
+ */
+.certificate-sample-data-dialog {
+  color: var(--quanta-denim);
+  background-color: var(--quanta-air);
+}
+
+.certificate-sample-data-dialog label {
+  color: var(--quanta-denim);
+}

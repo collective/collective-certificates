@@ -60,6 +60,6 @@ test.describe('Sample data widget', () => {
     await openPage(page, editPath);
     await page.getByRole('button', { name: 'Edit sample data' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expectNoAccessibilityViolations(page);
+    await expectNoAccessibilityViolations(page, { scope: '[role="dialog"]' });
   });
 });

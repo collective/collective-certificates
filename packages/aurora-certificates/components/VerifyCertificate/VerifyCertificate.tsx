@@ -1,6 +1,6 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Container } from '@plone/quanta';
-import DocumentTitle from '@plone/layout/components/DocumentTitle/DocumentTitle';
 import type { CertificateVerification } from '../../helpers/backend';
 import { certificateFileUrl } from '../../helpers/backend';
 import CertificateCard from '../CertificateCard/CertificateCard';
@@ -19,12 +19,18 @@ export interface VerifyCertificateProps {
 export default function VerifyCertificate({
   verification,
 }: VerifyCertificateProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // The route renders outside the app's page layout, which declares the
+  // language of the document: declare it here.
+  useEffect(() => {
+    document.documentElement.lang = i18n.language || 'en';
+  }, [i18n.language]);
 
   if (!verification) {
     return (
       <Container width="default" className="verify-certificate">
-        <DocumentTitle>{t('certificates.verifyTitle')}</DocumentTitle>
+        <title>{t('certificates.verifyTitle')}</title>
+        <h1>{t('certificates.verifyTitle')}</h1>
         <p role="status">{t('certificates.verifyNotFound')}</p>
       </Container>
     );
@@ -32,7 +38,8 @@ export default function VerifyCertificate({
 
   return (
     <Container width="default" className="verify-certificate">
-      <DocumentTitle>{t('certificates.verifyValid')}</DocumentTitle>
+      <title>{t('certificates.verifyValid')}</title>
+      <h1>{t('certificates.verifyValid')}</h1>
       <h2>{verification.title}</h2>
       <CertificateCard
         issued={verification.issued}
