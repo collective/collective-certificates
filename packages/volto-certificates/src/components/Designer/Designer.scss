@@ -86,7 +86,7 @@
     background: var(--certificate-bg);
   }
 
-  &[aria-pressed='false'] {
+  &[aria-pressed="false"] {
     color: var(--certificate-muted);
   }
 
@@ -294,7 +294,7 @@
   align-items: center;
   gap: 0.35rem;
 
-  input[type='color'] {
+  input[type="color"] {
     width: 2.5rem;
     height: 2.25rem;
     flex: none;

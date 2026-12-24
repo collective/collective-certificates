@@ -1,6 +1,6 @@
 import { mkdirSync } from 'fs';
 import path from 'path';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { CERTIFICATE_PATH, TEMPLATE_PATH, UNKNOWN_UID } from './support/config';
 import { cloneTemplate, deleteItem, uidOf } from './support/backend';
 import { loginAs } from './support/auth';
@@ -38,7 +38,7 @@ test.describe('Documentation screenshots, Volto', () => {
 
   test.use({ viewport: { width: 1280, height: 900 } });
 
-  async function shot(page: Page, name: string, target = page) {
+  async function shot(page: Page, name: string, target: Page | Locator = page) {
     await target.screenshot({ path: path.join(OUTPUT, `${name}.png`), animations: 'disabled' });
   }
 

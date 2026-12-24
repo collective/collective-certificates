@@ -2,13 +2,13 @@
 .certificate-card {
   display: flex;
   align-items: flex-start;
-  margin-block: 1rem;
   padding: 1rem;
   border: 1px solid var(--quanta-silver);
   border-radius: 0.5rem;
   background: var(--quanta-air);
   color: var(--quanta-denim);
   gap: 1rem;
+  margin-block: 1rem;
 }
 
 .certificate-card-icon {
@@ -82,10 +82,10 @@
   gap: 0.5rem;
 
   code {
-    overflow-wrap: anywhere;
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
     background: var(--quanta-snow);
     font-size: 0.8125rem;
+    overflow-wrap: anywhere;
   }
 }

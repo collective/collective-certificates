@@ -145,7 +145,7 @@ format: ## Check and fix code base according to Plone standards
 .PHONY: check-pragmas
 check-pragmas: ## Every coverage pragma carries a reason on the same line
 	@echo "$(GREEN)==> Check coverage pragmas$(RESET)"
-	@$(BIN_FOLDER)/python scripts/check_pragmas.py
+	@$(BIN_FOLDER)/python ../packages/collective-certificates/scripts/check_pragmas.py
 
 .PHONY: typecheck
 typecheck: ## Check type annotations with mypy

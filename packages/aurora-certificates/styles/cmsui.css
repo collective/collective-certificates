@@ -96,8 +96,8 @@
  * use the dark text color, not the dimmed color of the page's forms.
  */
 .certificate-sample-data-dialog {
-  color: var(--quanta-denim);
   background-color: var(--quanta-air);
+  color: var(--quanta-denim);
 }
 
 .certificate-sample-data-dialog label {
