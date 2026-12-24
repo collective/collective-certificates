@@ -24,7 +24,7 @@ test.describe('Verification page', () => {
 
     await expect(page.getByRole('heading', { name: 'This certificate is valid' })).toBeVisible();
     await expect(page.getByRole('cell', { name: 'Jean-Luc Picard', exact: true })).toBeVisible();
-    await expect(page.getByRole('cell', { name: 'Test event', exact: true })).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Star Trek: Picard', exact: true })).toBeVisible();
     await expect(page.getByTestId('certificate-fingerprint')).toHaveText(fingerprint);
     await expect(page.getByRole('link', { name: 'Download certificate' })).toHaveAttribute(
       'href',

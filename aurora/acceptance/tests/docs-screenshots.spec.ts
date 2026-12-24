@@ -46,7 +46,7 @@ test.describe('Documentation screenshots, Aurora', () => {
 
   test('certificate view', async ({ page }) => {
     await openPage(page, CERTIFICATE_PATH);
-    await expect(page.getByRole('heading', { name: 'Test event — Jean-Luc Picard' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Star Trek: Picard — Jean-Luc Picard' })).toBeVisible();
     await shot(page, 'certificate-view');
   });
 

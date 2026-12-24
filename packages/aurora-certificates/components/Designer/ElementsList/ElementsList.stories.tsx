@@ -22,7 +22,7 @@ export const Default: Story = {
   play: async ({ canvasElement, args, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Move period down' }),
+      await canvas.findByRole('button', { name: 'Move period down' }),
     );
     await expect(args.onReorder).toHaveBeenCalledWith('period', 'qr');
   },

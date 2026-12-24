@@ -24,7 +24,7 @@ test.describe('Verification page', () => {
 
     await expect(page.getByRole('heading', { name: 'This certificate is valid' })).toBeVisible();
     await expect(page.getByRole('cell', { name: 'Jean-Luc Picard', exact: true })).toBeVisible();
-    await expect(page.getByRole('cell', { name: 'Test event', exact: true })).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Star Trek: Picard', exact: true })).toBeVisible();
     // Volto's fingerprint has no test id: it is the code of the fingerprint section.
     await expect(page.locator('.certificate-fingerprint code')).toHaveText(fingerprint);
     await expect(page.getByRole('link', { name: 'Download certificate' })).toHaveAttribute(

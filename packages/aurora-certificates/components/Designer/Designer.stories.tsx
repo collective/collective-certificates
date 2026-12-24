@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import Designer from './Designer';
-import { expect, fn, within } from '../../.storybook/test';
+import {
+  expect,
+  fn,
+  QUANTA_SELECT_AXE_CONTEXT,
+  within,
+} from '../../.storybook/test';
 import {
   STORY_BACKGROUND,
   STORY_BLUEPRINT,
@@ -32,6 +37,7 @@ const meta = {
   component: Designer,
   parameters: {
     layout: 'fullscreen',
+    a11y: { context: QUANTA_SELECT_AXE_CONTEXT },
     docs: {
       description: {
         component:
@@ -71,9 +77,12 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: /Text name/ }));
+    // The element list renders after the first paint: wait for it.
+    await userEvent.click(
+      await canvas.findByRole('button', { name: /Text name/ }),
+    );
     await expect(
-      canvas.getByRole('heading', { name: 'Properties — Text' }),
+      await canvas.findByRole('heading', { name: 'Properties — Text' }),
     ).toBeInTheDocument();
   },
 };

@@ -6,7 +6,11 @@
 export const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:8080/Plone';
 export const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
 
-export const ADMIN = { login: 'admin', password: 'admin' };
+/** The acceptance backend's site owner: plone.app.testing's default password, unless the run sets its own. */
+export const ADMIN = {
+  login: 'admin',
+  password: process.env.ACCEPTANCE_ADMIN_PASSWORD || 'secret',
+};
 
 /** The `Authorization` header of the admin user, for the REST API. */
 export const ADMIN_AUTH = `Basic ${Buffer.from(`${ADMIN.login}:${ADMIN.password}`).toString('base64')}`;

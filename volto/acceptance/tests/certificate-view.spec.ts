@@ -23,11 +23,11 @@ test.describe('Certificate view', () => {
   test('shows the holder, the event, the verification link and the download link', async ({ page }) => {
     await openPage(page, CERTIFICATE_PATH);
 
-    await expect(page.getByRole('heading', { name: 'Test event — Jean-Luc Picard' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Star Trek: Picard — Jean-Luc Picard' })).toBeVisible();
     await expect(page.getByText('Issued on', { exact: false })).toBeVisible();
     // The holder and the event are printed on the certificate, in the details.
     await expect(page.getByRole('cell', { name: 'Jean-Luc Picard', exact: true })).toBeVisible();
-    await expect(page.getByRole('cell', { name: 'Test event', exact: true })).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Star Trek: Picard', exact: true })).toBeVisible();
 
     const verification = page.getByRole('link', { name: 'Check that this certificate is valid' });
     await expect(verification).toHaveAttribute('href', `/verify/${uid}`);
@@ -47,7 +47,7 @@ test.describe('Certificate view', () => {
 
   test('has no accessibility violations', async ({ page }) => {
     await openPage(page, CERTIFICATE_PATH);
-    await expect(page.getByRole('heading', { name: 'Test event — Jean-Luc Picard' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Star Trek: Picard — Jean-Luc Picard' })).toBeVisible();
     await expectNoAccessibilityViolations(page, { exclude: VOLTO_CORE_EXCLUSIONS });
   });
 });

@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import PropertiesPanel from './PropertiesPanel';
-import { expect, fn, within } from '../../../.storybook/test';
+import {
+  expect,
+  fn,
+  QUANTA_SELECT_AXE_CONTEXT,
+  within,
+} from '../../../.storybook/test';
 import '../../../.storybook/mock-api';
 import {
   STORY_BLUEPRINT,
@@ -13,7 +18,10 @@ import {
 const meta = {
   title: 'Certificates/Designer/PropertiesPanel',
   component: PropertiesPanel,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    a11y: { context: QUANTA_SELECT_AXE_CONTEXT },
+  },
   args: {
     element: STORY_BLUEPRINT.elements[1],
     blueprint: STORY_BLUEPRINT,

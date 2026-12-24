@@ -26,7 +26,8 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { extname, join, normalize, resolve } from 'node:path';
+import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 
@@ -147,6 +148,41 @@ const context = await browser.newContext({
 });
 await context.addInitScript(listenToStorybook);
 
+// The browser loads the designer's fonts, previews and image thumbnails by
+// URL, which the fetch mock of the stories cannot answer. Answer them here:
+// the fonts are the backend's own files, the images a one-pixel PNG.
+const FONT_DIR = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../packages/collective-certificates/src/collective/certificates/fonts/files',
+);
+const FONT_FILES = {
+  caveat: 'caveat/caveat.ttf',
+  'eb-garamond': 'ebgaramond/eb-garamond.ttf',
+  'eb-garamond-bold': 'ebgaramond/eb-garamond-bold.ttf',
+  inter: 'inter/inter.ttf',
+  'inter-bold': 'inter/inter-bold.ttf',
+};
+const PIXEL_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64',
+);
+await context.route(
+  /\/@certificate-font\/|\/@certificate-preview\/|\/@@images\//,
+  async (route) => {
+    const { pathname } = new URL(route.request().url());
+    const font = pathname.match(/\/@certificate-font\/([^/]+)$/);
+    if (font) {
+      const file = FONT_FILES[font[1]];
+      if (!file) return route.fulfill({ status: 404 });
+      return route.fulfill({
+        path: join(FONT_DIR, file),
+        contentType: 'font/ttf',
+      });
+    }
+    return route.fulfill({ body: PIXEL_PNG, contentType: 'image/png' });
+  },
+);
+
 const failures = [];
 const report = { composition: {}, books: {} };
 
@@ -187,7 +223,8 @@ for (const book of BOOKS) {
     };
     const onConsole = (message) => {
       if (message.type() === 'error' && ownError(message)) {
-        errors.push(message.text().slice(0, 500));
+        const location = message.location().url;
+        errors.push(`${message.text()} ${location}`.slice(0, 500));
       }
     };
     const onPageError = (error) => errors.push(String(error).slice(0, 500));
@@ -223,7 +260,14 @@ for (const book of BOOKS) {
               const { violations } = await window.axe.run(context, options);
               return {
                 violations: violations.map(
-                  (violation) => `${violation.id} (${violation.nodes.length})`,
+                  (violation) =>
+                    `${violation.id} (${violation.nodes.length}) at ${violation.nodes
+                      .slice(0, 3)
+                      .map(
+                        (node) =>
+                          `${node.target.join(' ')} ${node.html.slice(0, 400)}`,
+                      )
+                      .join(', ')}`,
                 ),
               };
             } catch (error) {
