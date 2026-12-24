@@ -176,10 +176,12 @@ build-image:  ## Build Docker Images
 .PHONY: acceptance-backend-start
 # The demo profile of the frontend under test: volto or aurora.
 ACCEPTANCE_PROFILE ?= volto
+# The port of the acceptance server; CI keeps the default.
+ACCEPTANCE_PORT ?= 55001
 
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 APPLY_PROFILES="$(PACKAGE_NAME):$(ACCEPTANCE_PROFILE)" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,collective.certificates,$(PACKAGE_NAME)" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
+	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=$(ACCEPTANCE_PORT) LISTEN_PORT=$(ACCEPTANCE_PORT) APPLY_PROFILES="$(PACKAGE_NAME):$(ACCEPTANCE_PROFILE)" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,collective.certificates,$(PACKAGE_NAME)" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
 
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images

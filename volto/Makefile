@@ -74,8 +74,11 @@ core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
 core/packages/components/dist: $(shell find core/packages/components/src -type f)
 	pnpm --filter @plone/components build
 
+../packages/certificates/dist: $(shell find ../packages/certificates/src -type f)
+	pnpm --filter @plone-collective/certificates build
+
 .PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
+build-deps: core/packages/registry/dist core/packages/components/dist ../packages/certificates/dist ## Build dependencies
 
 .PHONY: i18n
 i18n: ## Sync i18n
@@ -144,27 +147,30 @@ storybook-start: ## Start Storybook server on port 6006
 	pnpm run storybook
 
 .PHONY: storybook-build
-storybook-build: ## Build Storybook
+storybook-build: ../packages/certificates/dist ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
 	mkdir -p $(CURRENT_DIR)/.storybook-build
 	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
 
 ## Acceptance
+# The port of the acceptance backend; CI keeps the default.
+ACCEPTANCE_PORT ?= 55001
+
 .PHONY: acceptance-frontend-dev-start
 acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
-	RAZZLE_API_PATH=http://127.0.0.1:55001/plone pnpm start
+	RAZZLE_API_PATH=http://127.0.0.1:$(ACCEPTANCE_PORT)/plone pnpm start
 
 .PHONY: acceptance-frontend-prod-start
 acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
-	RAZZLE_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
+	RAZZLE_API_PATH=http://127.0.0.1:$(ACCEPTANCE_PORT)/plone pnpm build && pnpm start:prod
 
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=volto
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=volto ACCEPTANCE_PORT=$(ACCEPTANCE_PORT)
 
 .PHONY: ci-acceptance-backend-start
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=volto
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=volto ACCEPTANCE_PORT=$(ACCEPTANCE_PORT)
 
 .PHONY: install-acceptance
 install-acceptance: ## Install the Playwright browsers used by the acceptance tests

@@ -154,6 +154,15 @@ test: backend-test volto-test aurora-test ## Test the codebase
 ###########################################
 # Documentation
 ###########################################
+.PHONY: storybook-build
+storybook-build: ## Build the Storybooks of both frontends
+	$(MAKE) -C "./volto/" storybook-build
+	$(MAKE) -C "./aurora/" storybook-build
+
+.PHONY: storybook-test
+storybook-test: ## Test every story of the built Aurora Storybook
+	$(MAKE) -C "./aurora/" storybook-test
+
 .PHONY: docs-install
 docs-install: ## Install the documentation tools in the repository virtual environment
 	$(MAKE) -C "./docs/" install

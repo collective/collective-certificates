@@ -165,21 +165,24 @@ storybook-test: ## Test every story of the built Storybook (render, play functio
 	pnpm run storybook-test $(STORYBOOK_BUILD_DIR)
 
 ## Acceptance
+# The port of the acceptance backend; CI keeps the default.
+ACCEPTANCE_PORT ?= 55001
+
 .PHONY: acceptance-frontend-dev-start
 acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
-	PLONE_API_PATH=http://127.0.0.1:55001/plone pnpm start
+	PLONE_API_PATH=http://127.0.0.1:$(ACCEPTANCE_PORT)/plone pnpm start
 
 .PHONY: acceptance-frontend-prod-start
 acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
-	pnpm build && PLONE_API_PATH=http://127.0.0.1:55001/plone pnpm start:prod
+	pnpm build && PLONE_API_PATH=http://127.0.0.1:$(ACCEPTANCE_PORT)/plone pnpm start:prod
 
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=aurora
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=aurora ACCEPTANCE_PORT=$(ACCEPTANCE_PORT)
 
 .PHONY: ci-acceptance-backend-start
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=aurora
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=aurora ACCEPTANCE_PORT=$(ACCEPTANCE_PORT)
 
 ## Acceptance tests (Playwright)
 .PHONY: install-acceptance

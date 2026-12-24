@@ -4,6 +4,8 @@ from pathlib import Path
 from plone import api
 from plone.exportimport import importers
 from Products.GenericSetup.tool import SetupTool
+from zope.globalrequest import getRequest
+from zope.globalrequest import setRequest
 
 
 EXAMPLE_CONTENT_FOLDER = Path(__file__).parent / "examplecontent"
@@ -31,13 +33,23 @@ def create_example_content(portal_setup: SetupTool) -> None:
     :param portal_setup: The site's portal_setup tool, given by GenericSetup.
     """
     portal = api.portal.get()
-    importer = importers.get_importer(portal)
-    for line in importer.import_site(EXAMPLE_CONTENT_FOLDER):
-        logger.info(line)
-    template = portal[EXAMPLE_TEMPLATE]
-    data = {**dict(template.sample_data), **EXAMPLE_CERTIFICATE_DATA}
-    # The site setup runs as the anonymous user: create the certificate as a
-    # Manager, the role the demo profiles grant the add permission to.
-    with api.env.adopt_roles(["Manager"]):
-        certificate = create_certificate(template, data, portal)
+    # The importer and the certificate creation need a request. A site set up
+    # without one (the acceptance layer applies the profiles that way) uses the
+    # request of the portal, for the duration of the import only.
+    previous = getRequest()
+    if previous is None:
+        setRequest(portal.REQUEST)
+    try:
+        importer = importers.get_importer(portal)
+        for line in importer.import_site(EXAMPLE_CONTENT_FOLDER):
+            logger.info(line)
+        template = portal[EXAMPLE_TEMPLATE]
+        data = {**dict(template.sample_data), **EXAMPLE_CERTIFICATE_DATA}
+        # The site setup runs as the anonymous user: create the certificate as
+        # a Manager, the role the demo profiles grant the add permission to.
+        with api.env.adopt_roles(["Manager"]):
+            certificate = create_certificate(template, data, portal)
+    finally:
+        if previous is None:
+            setRequest(None)
     logger.info(f"Created example certificate {certificate.absolute_url()}")
