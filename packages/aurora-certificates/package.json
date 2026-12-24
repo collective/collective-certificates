@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/aurora-certificates",
-  "version": "2.0.0-alpha.1",
+  "version": "1.0.0-alpha.1",
   "description": "The certificates of Plone Aurora: the content views, the verification page and the certificate designer, with the data of the Volto add-on.",
   "license": "MIT",
   "type": "module",

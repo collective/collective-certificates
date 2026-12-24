@@ -1,0 +1,1 @@
+Moved the repository to the repoplone 2 layout: the packages are in `packages/`, and the apps are `backend/` (the demo site), `volto/` and `aurora/`. Plone 6.1 is no longer supported. @ericof

@@ -8,19 +8,22 @@ packages:
   - 'packages/*'
   - 'packages/**/packages/*'
 
-# pnpm 10 reads these settings from the workspace file, not from package.json
+# The pnpm settings of this project live in the workspace file: the builder's
+# pnpm reads them here, and the Dockerfile keeps them when it merges
+# package.json.
 overrides:
   '@pmmmwh/react-refresh-webpack-plugin': ^0.5.15
   react-refresh: ^0.14.2
   webpack: 'catalog:'
 
-onlyBuiltDependencies:
-  - core-js
-  - core-js-pure
-  - es5-ext
-  - esbuild
-  - lightningcss-cli
-  - unrs-resolver
-
-ignoredBuiltDependencies:
-  - '@parcel/watcher'
+# The build scripts pnpm may run. pnpm 11 reads this list, not the
+# `onlyBuiltDependencies` and `ignoredBuiltDependencies` of earlier pnpm.
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: true
+  core-js-pure: true
+  cypress: false
+  es5-ext: true
+  esbuild: true
+  lightningcss-cli: true
+  unrs-resolver: true

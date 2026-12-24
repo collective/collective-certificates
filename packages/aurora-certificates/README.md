@@ -21,3 +21,15 @@ addons.push('@plone-collective/aurora-certificates');
 ```
 
 Then install the backend add-on in the Plone site (`collective.certificates:default`).
+
+## 📸 Screenshots
+
+The Volto and Aurora frontends side by side, with the same data: the certificate view, the verification page and the designer.
+The full comparison of every component is in the [documentation](https://collective.github.io/collective-certificates/reference/components.html).
+
+| Volto | Aurora |
+| --- | --- |
+| ![The certificate view in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/certificate-view.png) | ![The certificate view in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/certificate-view.png) |
+| ![The verification page in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/verify-valid.png) | ![The verification page in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/verify-valid.png) |
+| ![The designer in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/designer.png) | ![The designer in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/designer.png) |
+

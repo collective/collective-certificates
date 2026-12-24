@@ -1,6 +1,6 @@
 # Plone Aurora app of collective-certificates
 
-This folder is a Plone Aurora app that installs the add-on [`@plone-collective/aurora-certificates`](../packages/aurora-certificates) from `../packages/aurora-certificates`, and the core it shares with the Volto add-on, [`@plone-collective/certificates`](../packages/certificates), from `../packages/certificates`.
+This folder is a Plone Aurora app that installs the add-on [`@plone-collective/aurora-certificates`](https://github.com/collective/collective-certificates/tree/main/packages/aurora-certificates) from `packages/aurora-certificates`, and the core it shares with the Volto add-on, [`@plone-collective/certificates`](https://github.com/collective/collective-certificates/tree/main/packages/certificates), from `packages/certificates`.
 It's where the add-on is developed and tested.
 
 It's a standard React Router app: `app/`, `react-router.config.ts` and `vite.config.ts` come with `@plone/aurora`, from npm.

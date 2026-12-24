@@ -43,7 +43,7 @@ code_path = "src/collective/certificates"
 changelog = "packages/collective-certificates/CHANGELOG.md"
 # The heading of the package in the repository changelog
 towncrier.section = "collective.certificates"
-towncrier.settings = "packages/collective-certificates/pyproject.toml"
+towncrier.settings = "packages/collective-certificates/towncrier.toml"
 apps = ["backend"]
 
 [package.publishing]

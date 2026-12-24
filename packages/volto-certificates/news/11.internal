@@ -1,0 +1,1 @@
+Moved the add-on to `packages/volto-certificates`, with its blueprint code in the shared core package, upgraded its tests to Playwright and its build to Volto 19.9.0. @ericof

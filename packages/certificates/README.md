@@ -21,6 +21,14 @@ Import its modules from the package, for example:
 import { validate } from '@plone-collective/certificates/blueprint/validate';
 ```
 
+## 📸 Screenshots
+
+The designer of both frontends, which this package draws the page for.
+
+| Volto | Aurora |
+| --- | --- |
+| ![The designer in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/designer.png) | ![The designer in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/designer.png) |
+
 ## Development
 
 This package is built with the Volto or the Aurora app of the repository, which lists it in its workspace. Run its tests with `make test` from the repository root.

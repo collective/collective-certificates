@@ -123,9 +123,9 @@ make start
 The blueprint schema and the test vectors are owned by the backend.
 After a change in `backend/`, run `make fixtures` here so the frontend copies them, then run `make test`.
 
-### 🧪 Cypress tests
+### 🧪 Acceptance tests
 
-Run each of these steps in separate terminal sessions.
+The acceptance tests use Playwright. Run each of these steps in separate terminal sessions.
 
 In the first session, start the frontend in development mode.
 
@@ -139,7 +139,7 @@ In the second session, start the backend acceptance server.
 make acceptance-backend-start
 ```
 
-In the third session, start the Cypress interactive test runner.
+In the third session, start the Playwright interactive test runner.
 
 ```shell
 make acceptance-test

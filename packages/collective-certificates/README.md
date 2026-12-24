@@ -15,27 +15,39 @@ Each certificate prints its own UID and a verification URL, so anyone holding it
 - **Stored certificates**: each issued certificate keeps its file, the values it was rendered with and its template's UID.
 - **Public verification**: certificates print the site's `/verify/<uid>`, a page of the Volto add-on.
   Behind it, `@certificate-verification/<uid>` describes a certificate and `@@certificate-file/<uid>` downloads it.
-- **Permissions**: `collective.certificates: Add CertificateTemplate` and `collective.certificates: Add Certificate`, granted to no role by the install profile and to Manager by the example content profile.
+- **Permissions**: `collective.certificates: Add CertificateTemplate` and `collective.certificates: Add Certificate`, granted to no role by the install profile.
 - **Python API**: `collective.certificates.api.create_certificate()` issues a certificate from other add-ons.
 - **REST API**: `@preview`, `@render`, `@validate-blueprint` and `@create-certificate` services on each template.
-- **Volto integration**: the companion package `@plone-collective/volto-certificates` provides a designer for templates.
-  Its widgets are registered under the names this package's schema uses.
+- **Frontends**: the companion packages `@plone-collective/volto-certificates` for Volto and `@plone-collective/aurora-certificates` for Plone Aurora provide the designer and the views.
+  Their widgets are registered under the names this package's schema uses.
+  The frontend you choose needs the one that matches it.
 
 ## 🔧 Installation
 
-Add `collective.certificates` to the dependencies in your project's `backend/pyproject.toml`, then install the backend with your project's make target.
+Add `collective.certificates` to the dependencies of your Plone project, with uv.
 
 ```shell
-make install
+uv add collective.certificates
 ```
 
 Then install the add-on in your Plone site, from the Add-ons control panel, using the profile "Attendance Certificates for Plone: Install".
 Plone loads the package automatically, and the profile depends on `plone.volto`.
 
+## 📸 Screenshots
+
+The Volto and Aurora frontends side by side, with the same data: the certificate view, the verification page and the designer.
+The full comparison of every component is in the [documentation](https://collective.github.io/collective-certificates/reference/components.html).
+
+| Volto | Aurora |
+| --- | --- |
+| ![The certificate view in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/certificate-view.png) | ![The certificate view in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/certificate-view.png) |
+| ![The verification page in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/verify-valid.png) | ![The verification page in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/verify-valid.png) |
+| ![The designer in Volto](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/volto/designer.png) | ![The designer in Aurora](https://raw.githubusercontent.com/collective/collective-certificates/main/docs/docs/_static/screenshots/aurora/designer.png) |
+
 ## 🧭 Supported versions
 
 - Python 3.11, 3.12, 3.13 and 3.14.
-- Plone 6.1 and 6.2.
+- Plone 6.2.
 
 ## 🐍 Use from another add-on
 
@@ -64,7 +76,7 @@ The caller commits the transaction.
 ## 📄 License
 
 The project is licensed under GPLv2.
-See [LICENSE.md](https://github.com/collective/collective-certificates/blob/main/backend/LICENSE.md).
+See [LICENSE](https://github.com/collective/collective-certificates/blob/main/packages/collective-certificates/LICENSE.md).
 
 Bundled font licenses and third-party notices are listed in [THIRD_PARTY.md](https://github.com/collective/collective-certificates/blob/main/THIRD_PARTY.md).
 

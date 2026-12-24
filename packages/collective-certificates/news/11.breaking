@@ -1,0 +1,1 @@
+Removed the `initial` profile: the example content moved to the demo site of the repository, which has a `volto` and an `aurora` profile, and the package installs with its default profile only. Plone 6.1 is no longer supported; use Plone 6.2. @ericof

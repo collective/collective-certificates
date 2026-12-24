@@ -1,0 +1,1 @@
+Publishes the package to PyPI with trusted publishing, through repoplone's release workflow. @ericof

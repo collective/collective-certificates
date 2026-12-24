@@ -1,0 +1,1 @@
+Added `@plone-collective/aurora-certificates`, the Aurora frontend of the add-on: the certificate and template views, the verification page at `/verify/:uid`, the blueprint and sample data widgets and the designer, built with Quanta and `@plone/components`. @ericof

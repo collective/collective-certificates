@@ -18,7 +18,10 @@ COPY --chown=node volto/pnpm-lock.yaml /app/pnpm-lock.yaml
 RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     set -e
     sed -i 's#\.\./packages/#packages/#' pnpm-workspace.yaml pnpm-lock.yaml
-    python3 -c "import json; orig_data = json.load(open('package.json.temp')); orig_deps = orig_data['dependencies']; data = json.load(open('package.json')); data['dependencies'].update(orig_deps); json.dump(data, open('package.json', 'w'), indent=2)"
+    # The dependencies of this project come with the builder's package.json.
+    # Its pnpm settings are in pnpm-workspace.yaml, which the builder's pnpm
+    # reads; a `pnpm` field of this project's package.json is kept as well.
+    python3 -c "import json; orig = json.load(open('package.json.temp')); data = json.load(open('package.json')); data['dependencies'].update(orig['dependencies']); data.update({'pnpm': orig['pnpm']} if 'pnpm' in orig else {}); json.dump(data, open('package.json', 'w'), indent=2)"
     rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https
     pnpm install && pnpm build:deps
