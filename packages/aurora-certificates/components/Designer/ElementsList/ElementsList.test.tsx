@@ -20,8 +20,8 @@ describe('ElementsList', () => {
 
   it('lists the elements in drawing order, with their types', () => {
     const { container } = render(<ElementsList {...props()} />);
-    const items = container.querySelectorAll('li');
-    expect(Array.from(items).map((item) => item.dataset.element)).toEqual(['title', 'name', 'period', 'qr']);
+    const items = container.querySelectorAll('[data-element]');
+    expect(Array.from(items).map((item) => (item as HTMLElement).dataset.element)).toEqual(['title', 'name', 'period', 'qr']);
     expect(screen.getByRole('button', { name: /QR code qr/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Text name/ })).toHaveAttribute('aria-pressed', 'true');
   });
@@ -46,6 +46,15 @@ describe('ElementsList', () => {
     // The ends of the list can't move further.
     expect(screen.getByRole('button', { name: 'Move title up' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Move qr down' })).toBeDisabled();
+  });
+
+  it('lets every element be dragged to another place', () => {
+    const { container } = render(<ElementsList {...props()} />);
+    // Without the drag hooks the rows are not draggable: this test fails then.
+    const rows = container.querySelectorAll('[role="row"], [data-element]');
+    const draggable = Array.from(container.querySelectorAll('[draggable="true"]'));
+    expect(draggable.length).toBe(4);
+    expect(rows.length).toBeGreaterThan(0);
   });
 
   it('says there are no elements yet', async () => {
