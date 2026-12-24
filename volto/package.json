@@ -31,14 +31,18 @@
     "release-major-alpha": "pnpm --filter @plone-collective/volto-certificates release-major-alpha",
     "release-alpha": "pnpm --filter @plone-collective/volto-certificates release-alpha",
     "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
-    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook"
+    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@plone/volto": "workspace:*",
+    "@plone-collective/volto-certificates": "workspace:*",
     "@plone/registry": "workspace:*",
-    "@plone-collective/volto-certificates": "workspace:*"
+    "@plone/volto": "workspace:*"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
     "mrs-developer": "^2.2.0"
   },
   "packageManager": "pnpm@10.20.0"
