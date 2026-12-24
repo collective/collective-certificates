@@ -147,10 +147,12 @@ storybook-start: ## Start Storybook server on port 6006
 	pnpm run storybook
 
 .PHONY: storybook-build
+# The repository's `make storybook-build` writes it inside the Aurora Storybook
+STORYBOOK_BUILD_DIR ?= $(CURRENT_DIR)/.storybook-build
 storybook-build: ../packages/certificates/dist ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
-	mkdir -p $(CURRENT_DIR)/.storybook-build
-	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
+	mkdir -p $(STORYBOOK_BUILD_DIR)
+	pnpm run storybook-build -o $(STORYBOOK_BUILD_DIR)
 
 ## Acceptance
 # The port of the acceptance backend; CI keeps the default.
