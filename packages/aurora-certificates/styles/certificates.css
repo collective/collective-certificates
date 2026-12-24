@@ -1,0 +1,91 @@
+/* The certificate's card, values and fingerprint, on the verification page too. */
+.certificate-card {
+  display: flex;
+  align-items: flex-start;
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--quanta-silver);
+  border-radius: 0.5rem;
+  background: var(--quanta-air);
+  color: var(--quanta-denim);
+  gap: 1rem;
+}
+
+.certificate-card-icon {
+  flex: none;
+  color: var(--quanta-sapphire);
+}
+
+.certificate-card-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.certificate-card-body p {
+  margin: 0;
+}
+
+.certificate-issued {
+  font-weight: 600;
+}
+
+.certificate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.certificate-file-details {
+  color: var(--quanta-iron);
+  font-size: 0.875rem;
+}
+
+.certificate-values {
+  margin-block: 1.5rem;
+}
+
+.certificate-values-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--quanta-silver);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    color: var(--quanta-iron);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
+
+.certificate-fingerprint {
+  margin-block: 1.5rem;
+}
+
+.certificate-fingerprint-help {
+  color: var(--quanta-iron);
+  font-size: 0.875rem;
+}
+
+.certificate-fingerprint-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  code {
+    overflow-wrap: anywhere;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--quanta-snow);
+    font-size: 0.8125rem;
+  }
+}
