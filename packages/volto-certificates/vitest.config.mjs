@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitest/config';
-import voltoVitestConfig from '@plone/volto/vitest.config.mjs';
 import { createRequire } from 'module';
 import path from 'path';
 import packageJson from './package.json' with { type: 'json' };
@@ -7,6 +6,16 @@ import packageJson from './package.json' with { type: 'json' };
 const require = createRequire(import.meta.url);
 
 const voltoDir = path.resolve(__dirname, '../../volto/core/packages/volto');
+
+// Volto's own config, read from the Volto app: this package is not in its tree.
+// Volto's global setup only pins the time zone. Set it here, before the
+// workers start: the setup file lies outside this package, which vitest
+// cannot load.
+process.env.TZ = 'UTC';
+
+const { default: voltoVitestConfig } = await import(
+  path.join(voltoDir, 'vitest.config.mjs')
+);
 
 // Volto resolves add-on imports (`<add-on>/components/...`) to the add-on
 // `src` folder through webpack aliases. Vitest needs the same mapping.
@@ -53,6 +62,8 @@ const resolveFromVolto = {
 
 export default defineConfig({
   ...voltoVitestConfig,
+  // Volto's setup files live in the Volto app, outside this package.
+  server: { fs: { strict: false } },
   resolve: {
     alias: aliases,
   },
@@ -67,13 +78,17 @@ export default defineConfig({
     },
     // Volto's own projects carry their own aliases and plugins, so add ours
     // to each one.
-    projects: voltoVitestConfig.test.projects.map((project) => ({
-      ...project,
-      plugins: [resolveFromVolto, ...project.plugins],
-      resolve: {
-        ...project.resolve,
-        alias: { ...project.resolve.alias, ...aliases },
-      },
-    })),
+    projects: voltoVitestConfig.test.projects.map(
+      ({ test: { globalSetup, ...projectTest }, ...project }) => ({
+        ...project,
+        test: projectTest,
+        server: { fs: { strict: false } },
+        plugins: [resolveFromVolto, ...project.plugins],
+        resolve: {
+          ...project.resolve,
+          alias: { ...project.resolve.alias, ...aliases },
+        },
+      }),
+    ),
   },
 });
