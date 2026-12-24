@@ -156,8 +156,8 @@ test: backend-test volto-test aurora-test ## Test the codebase
 ###########################################
 .PHONY: storybook-build
 storybook-build: ## Build the Storybooks of both frontends
-	$(MAKE) -C "./volto/" storybook-build
-	$(MAKE) -C "./aurora/" storybook-build
+	VOLTO_STORYBOOK_URL=./volto $(MAKE) -C "./aurora/" storybook-build
+	$(MAKE) -C "./volto/" storybook-build STORYBOOK_BUILD_DIR=$(CURRENT_DIR)/aurora/.storybook-build/volto
 
 .PHONY: storybook-test
 storybook-test: ## Test every story of the built Aurora Storybook

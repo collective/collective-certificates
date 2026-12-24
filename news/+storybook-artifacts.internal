@@ -1,0 +1,1 @@
+Archived the Storybook build from the Aurora app's build folder, where `make storybook-build` writes it, with the Volto app's Storybook in its `volto` folder, so the documentation deployment on main finds both. @ericof
