@@ -2,10 +2,16 @@ import { useIntl } from 'react-intl';
 import alignCenterSVG from '@plone/volto/icons/align-center.svg';
 import alignLeftSVG from '@plone/volto/icons/align-left.svg';
 import alignRightSVG from '@plone/volto/icons/align-right.svg';
-import { ANCHORS, BASELINES } from '@plone-collective/certificates/blueprint/model';
+import {
+  ANCHORS,
+  BASELINES,
+} from '@plone-collective/certificates/blueprint/model';
 import { ButtonsWidget, SelectWidget } from '../../../helpers/widgets';
 import messages from '../../../messages';
-import type { Anchor, Baseline } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Anchor,
+  Baseline,
+} from '@plone-collective/certificates/blueprint/model';
 
 export interface AnchorFieldProps {
   id: string;

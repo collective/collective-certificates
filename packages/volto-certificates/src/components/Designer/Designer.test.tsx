@@ -1,7 +1,11 @@
 import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { drop } from '../../testing/dnd';
-import { BLUEPRINTS, DATA, FIELD_KINDS } from '@plone-collective/certificates/testing/fixtures';
+import {
+  BLUEPRINTS,
+  DATA,
+  FIELD_KINDS,
+} from '@plone-collective/certificates/testing/fixtures';
 import {
   FIELDS,
   FONTS,

@@ -1,6 +1,9 @@
 /** Data for the stories: a small certificate on a plain page. */
 
-import type { Blueprint, FieldData } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  FieldData,
+} from '@plone-collective/certificates/blueprint/model';
 import type { Term } from '../../reducers/certificates';
 
 export const STORY_BLUEPRINT: Blueprint = {

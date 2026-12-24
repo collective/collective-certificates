@@ -1,6 +1,10 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { BLUEPRINTS, DATA, GOLDEN_ASSETS } from '@plone-collective/certificates/testing/fixtures';
+import {
+  BLUEPRINTS,
+  DATA,
+  GOLDEN_ASSETS,
+} from '@plone-collective/certificates/testing/fixtures';
 import { renderWith } from '../../../testing/render';
 import Stage, { literalBlueprint, stageSvg } from './Stage';
 import type { StageProps } from './Stage';

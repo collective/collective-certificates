@@ -5,7 +5,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import FormFieldWrapper from '@plone/volto/components/manage/Widgets/FormFieldWrapper';
 import config from '@plone/volto/registry';
 import { validateBlueprint } from '../../../actions/certificates';
-import { BACKGROUND_ASSET, emptyBlueprint } from '@plone-collective/certificates/blueprint/model';
+import {
+  BACKGROUND_ASSET,
+  emptyBlueprint,
+} from '@plone-collective/certificates/blueprint/model';
 import { datePattern } from '@plone-collective/certificates/blueprint/dateFormats';
 import { validate } from '@plone-collective/certificates/blueprint/validate';
 import { imageSource } from '../../../helpers/image';

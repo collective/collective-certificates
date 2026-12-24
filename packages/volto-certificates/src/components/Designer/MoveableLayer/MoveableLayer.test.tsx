@@ -7,7 +7,10 @@ import MoveableLayer, {
   dragResult,
   resizeResult,
 } from './MoveableLayer';
-import type { Blueprint, Element } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  Element,
+} from '@plone-collective/certificates/blueprint/model';
 
 // Capture the props react-moveable receives, to play its events.
 const moveable: { props: Record<string, unknown> | null } = { props: null };

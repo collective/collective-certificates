@@ -6,7 +6,10 @@ import {
   renameElement,
   updateElement,
 } from '@plone-collective/certificates/blueprint/ops';
-import { BLUEPRINTS, FIELD_KINDS } from '@plone-collective/certificates/testing/fixtures';
+import {
+  BLUEPRINTS,
+  FIELD_KINDS,
+} from '@plone-collective/certificates/testing/fixtures';
 import {
   choose,
   FIELDS,

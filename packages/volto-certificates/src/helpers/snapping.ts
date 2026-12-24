@@ -3,7 +3,10 @@
  * and center and to the other elements' edges and centers.
  */
 
-import type { Blueprint, Element } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  Element,
+} from '@plone-collective/certificates/blueprint/model';
 
 /** A box in page pixels. */
 export interface Box {

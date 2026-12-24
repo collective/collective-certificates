@@ -5,7 +5,11 @@ import { blueprintToSvg } from '@plone-collective/certificates/blueprint/svg';
 import { elementBox } from '../../../helpers/snapping';
 import { literal } from '../../../helpers/text';
 import messages from '../../../messages';
-import type { Blueprint, Element, FieldData } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  Element,
+  FieldData,
+} from '@plone-collective/certificates/blueprint/model';
 import type { SizeFunction } from '@plone-collective/certificates/blueprint/svg';
 import type { Box, Guides } from '../../../helpers/snapping';
 

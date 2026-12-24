@@ -2,7 +2,10 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { RealStoreWrapper as Wrapper } from '@plone/volto/storybook';
 import AnchorField from './AnchorField';
-import type { Anchor, Baseline } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Anchor,
+  Baseline,
+} from '@plone-collective/certificates/blueprint/model';
 
 const meta: Meta<typeof AnchorField> = {
   title: 'Certificates/Designer/AnchorField',

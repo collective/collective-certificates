@@ -1,6 +1,9 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { BLUEPRINTS, DATA } from '@plone-collective/certificates/testing/fixtures';
+import {
+  BLUEPRINTS,
+  DATA,
+} from '@plone-collective/certificates/testing/fixtures';
 import { renderWith } from '../../testing/render';
 import TemplatePreview from './TemplatePreview';
 

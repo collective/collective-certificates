@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { canvasMeasure, shrinkSize } from '@plone-collective/certificates/blueprint/metrics';
+import {
+  canvasMeasure,
+  shrinkSize,
+} from '@plone-collective/certificates/blueprint/metrics';
 import { nominalSize } from '@plone-collective/certificates/blueprint/svg';
 import { BACKGROUND_ASSET } from '@plone-collective/certificates/blueprint/model';
 import { validate } from '@plone-collective/certificates/blueprint/validate';

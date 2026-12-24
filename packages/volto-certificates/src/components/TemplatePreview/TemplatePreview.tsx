@@ -4,7 +4,10 @@ import { blueprintToSvg } from '@plone-collective/certificates/blueprint/svg';
 import useFontFaces from '../../hooks/useFontFaces';
 import messages from '../../messages';
 import { stageSvg } from '../Designer/Stage/Stage';
-import type { Blueprint, FieldData } from '@plone-collective/certificates/blueprint/model';
+import type {
+  Blueprint,
+  FieldData,
+} from '@plone-collective/certificates/blueprint/model';
 
 import './TemplatePreview.scss';
 
