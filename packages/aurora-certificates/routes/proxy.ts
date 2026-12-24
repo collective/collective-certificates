@@ -31,7 +31,10 @@ export async function proxyBackend(
   if (cli.config.token) {
     headers.set('Authorization', `Bearer ${cli.config.token}`);
   }
-  const upstream = await fetch(`${cli.config.apiPath}${backendPath}`, {
+  // The add-on's services answer under the `++api++` traversal, which the
+  // Plone client adds to every request it makes: the proxy does the same.
+  const apiBase = `${cli.config.apiPath}${cli.config.apiSuffix ?? '/++api++'}`;
+  const upstream = await fetch(`${apiBase}${backendPath}`, {
     headers,
     signal: request.signal,
   });

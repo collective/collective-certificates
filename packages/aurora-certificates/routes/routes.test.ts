@@ -158,7 +158,7 @@ describe('the files of the add-on', () => {
     const response = await font(args({ '*': 'inter-bold' }));
     expect(response.headers.get('content-type')).toBe('font/woff2');
     expect(fetchMock.mock.calls[0][0]).toBe(
-      'http://backend/api/@@certificate-font/inter-bold',
+      'http://backend/api/++api++/@@certificate-font/inter-bold',
     );
     expect((await font(args({ '*': '../secret' }))).status).toBe(404);
     vi.unstubAllGlobals();
@@ -190,7 +190,7 @@ describe('the files of the add-on', () => {
     );
     expect(response.status).toBe(500);
     expect(fetchMock.mock.calls[0][0]).toBe(
-      'http://backend/api/news/template/@preview?format=png',
+      'http://backend/api/++api++/news/template/@preview?format=png',
     );
     vi.unstubAllGlobals();
   });
