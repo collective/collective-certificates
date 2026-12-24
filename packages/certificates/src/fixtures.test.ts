@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest';
 // them here. A difference means the copy is stale.
 const addonDir = path.resolve(__dirname, '..');
 const fixturesDir = path.join(addonDir, '__fixtures__');
-const backendDir = path.resolve(addonDir, '../../backend');
-const resourcesDir = path.resolve(addonDir, '../collective-certificates/tests/_resources');
+const resourcesDir = path.resolve(
+  addonDir,
+  '../collective-certificates/tests/_resources',
+);
 
 const listFiles = (dir: string, prefix = ''): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>

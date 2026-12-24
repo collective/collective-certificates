@@ -175,11 +175,11 @@ acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
 
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=aurora
 
 .PHONY: ci-acceptance-backend-start
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start ACCEPTANCE_PROFILE=aurora
 
 ## Acceptance tests (Playwright)
 .PHONY: install-acceptance

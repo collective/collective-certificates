@@ -8,39 +8,33 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
-    # Setting labels replaces Dependabot's defaults, so keep them.
-    # Dependabot never writes news fragments, so "skip changelog" exempts its
-    # pull requests from the check in .github/workflows/changelog.yml.
-    # Every label must exist in the repository, otherwise it is not applied.
+    # Dependabot never writes news fragments, so exempt its pull requests from
+    # the changelog check. The label is spelled the way changelog.yml reads it,
+    # with a space. Both labels must exist in the repository, otherwise they
+    # are silently ignored.
     labels:
       - "dependencies"
-      - "github_actions"
       - "skip changelog"
 
-  # The documentation toolchain: docs/pyproject.toml and docs/uv.lock.
-  - package-ecosystem: "uv"
-    directory: "/docs"
+  # The Volto app: its pnpm workspace installs the packages of this repository
+  # (`packages/*`) and the Volto core. Dependabot reads the lockfile of the app.
+  - package-ecosystem: "npm"
+    directory: "/volto"
     schedule:
       interval: "weekly"
     cooldown:
       default-days: 7
     labels:
       - "dependencies"
-      - "python"
       - "skip changelog"
-    # One pull request for the lot: the lockfile moves as a whole.
-    groups:
-      docs:
-        patterns:
-          - "*"
 
-  # Not covered, on purpose:
-  #
-  # - The backend is an add-on. Its dependencies in backend/pyproject.toml are
-  #   ranges resolved against the Plone constraints at install time, and there
-  #   is no lockfile to update.
-  # - The frontend is a pnpm workspace that includes the Volto checkout in
-  #   frontend/core/, which `make install` fetches and git ignores. Without it,
-  #   pnpm cannot resolve the `workspace:*` dependencies on Volto's packages,
-  #   and every npm update job fails. Volto itself is pinned in
-  #   frontend/mrs.developer.json and upgraded by hand.
+  # The Aurora app: the same, for the Aurora frontend.
+  - package-ecosystem: "npm"
+    directory: "/aurora"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
