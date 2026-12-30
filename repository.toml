@@ -20,7 +20,6 @@ settings = "towncrier.toml"
 name = "backend"
 type = "python-plone"
 path = "backend"
-changelog_package = "collective.certificates"
 
 [[app]]
 name = "volto"
@@ -32,7 +31,6 @@ changelog_package = "@plone-collective/volto-certificates"
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
-changelog_package = "@plone-collective/aurora-certificates"
 
 # The packages, each in packages/, and the apps that install them
 [[package]]
