@@ -35,10 +35,9 @@ data it had.
   the admin account and the demo paths.
 - `tests/support/backend.ts`: the REST helpers (`api`, `getItem`, `createItem`,
   `deleteItem`, `cloneTemplate`, `loginToken`).
-- `tests/support/auth.ts`: `loginAs(context)`, which sets Aurora's `auth_seven`
-  cookie. The value is the backend's JWT, signed with react-router's
-  `createCookie` as `@plone/react-router` does, using `COOKIE_SECRET`
-  (`default` when unset, as in the dev server).
+- `tests/support/auth.ts`: `loginAs(context)`, which sets the cookies of a login
+  in Aurora. They come from `setAuthOnResponse` of `@plone/react-router`, which
+  signs them with `COOKIE_SECRET` (`default` when unset, as in the dev server).
 - `tests/support/navigation.ts`: `openPage(page, url)`, which waits for the
   app to hydrate before the tests click.
 - `tests/support/accessibility.ts`: `expectNoAccessibilityViolations(page)`.

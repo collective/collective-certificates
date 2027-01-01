@@ -1,26 +1,27 @@
-import { createCookie } from 'react-router';
+import { setAuthOnResponse } from '@plone/react-router';
 import type { BrowserContext } from '@playwright/test';
 import { FRONTEND_URL } from './config';
 import { loginToken } from './backend';
 
 /**
  * Logs the browser in as the admin user, the way Aurora does after its
- * login form: the backend's JWT goes into the `auth_seven` cookie, signed
- * with react-router's `createCookie` (the same code as `@plone/react-router`
- * uses, with the same secret as the app: `COOKIE_SECRET`, `default` when
- * unset).
+ * login form: `setAuthOnResponse` gives the cookies that the app sets for the
+ * backend's JWT, whatever their names and number are in the installed version.
+ * It signs them with the same secret as the app: `COOKIE_SECRET`, `default`
+ * when unset.
  *
  * @param context - the browser context to log in
  */
 export async function loginAs(context: BrowserContext): Promise<void> {
-  const token = await loginToken();
-  const cookie = createCookie('auth_seven', {
-    secrets: [process.env.COOKIE_SECRET || 'default'],
-    httpOnly: true,
-    sameSite: 'lax',
-  });
-  // `serialize` answers `auth_seven=<signed value>; Path=/; ...`: keep the value.
-  const header = await cookie.serialize(token);
-  const value = header.split(';')[0].slice('auth_seven='.length);
-  await context.addCookies([{ name: 'auth_seven', value, url: FRONTEND_URL }]);
+  const { headers } = await setAuthOnResponse(
+    new Response(),
+    await loginToken(),
+  );
+  await context.addCookies(
+    headers.getSetCookie().map((header) => {
+      // `<name>=<signed value>; Path=/; ...`: keep the name and the value.
+      const [, name, value] = header.match(/^([^=]+)=([^;]*)/)!;
+      return { name, value, url: FRONTEND_URL };
+    }),
+  );
 }
